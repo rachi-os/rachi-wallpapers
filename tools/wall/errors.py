@@ -26,3 +26,7 @@ class NotFoundError(WallError):
 
 class NetworkError(WallError):
     code = EXIT_NETWORK
+
+
+class QuotaError(NetworkError):
+    """The source says its download allowance is used up; the host is left alone until the quota resets."""

@@ -96,7 +96,9 @@ def make_fetcher(args, root):
     config = net.load_config(root)
     cap = args.max_downloads if args.max_downloads is not None else config["max_downloads"]
     throttle = net.Throttle(config, slow=args.slow)
-    return Fetcher(root, net.Http(throttle, max_downloads=cap))
+    quota_file = Path(root) / "local" / "quota.json"
+    quota_file.parent.mkdir(parents=True, exist_ok=True)
+    return Fetcher(root, net.Http(throttle, max_downloads=cap, quota_file=str(quota_file)))
 
 
 def emit(args, data, text):

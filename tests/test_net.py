@@ -4,7 +4,7 @@ import unittest
 import support
 from support import FakeClock, FakeResponse, ScriptedOpener, http_error
 from wall import net
-from wall.errors import NetworkError
+from wall.errors import NetworkError, QuotaError
 
 
 def make_http(answers, slow=False, jitter=0.0, hosts=None):
@@ -129,3 +129,42 @@ class RetryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def quota_page(code=404):
+    import email.message
+    import io
+    import urllib.error
+    body = io.BytesIO("Ошибка: лимит скачиваний исчерпан. Предлагаем зарегистрироваться на сайте".encode("utf-8"))
+    return urllib.error.HTTPError("https://a.example/", code, "err", email.message.Message(), body)
+
+
+class QuotaTests(unittest.TestCase):
+    def test_quota_page_stops_the_host_without_more_requests(self):
+        http, _, opener = make_http([quota_page()])
+        with self.assertRaises(QuotaError):
+            http.download("https://a.example/download/1/3840x2160/", "/dev/null")
+        with self.assertRaises(NetworkError):
+            http.get("https://a.example/next")
+        self.assertEqual(len(opener.urls), 1)
+
+    def test_plain_not_found_is_not_a_quota(self):
+        http, _, _ = make_http([http_error(404)])
+        with self.assertRaises(Exception) as caught:
+            http.get("https://a.example/missing")
+        self.assertNotIsInstance(caught.exception, QuotaError)
+
+    def test_quota_is_remembered_between_runs(self):
+        import os
+        import tempfile
+        folder = tempfile.mkdtemp()
+        path = os.path.join(folder, "quota.json")
+        fake = support.FakeClock()
+        throttle = net.Throttle({"default": 2.0, "jitter": 0.0, "max_downloads": 200, "hosts": {}}, clock=fake.clock, sleep=fake.sleep)
+        first = net.Http(throttle, opener=ScriptedOpener([quota_page()]), quota_file=path, wall_clock=lambda: 5000.0)
+        with self.assertRaises(QuotaError):
+            first.get("https://a.example/download/1/")
+        later = net.Http(net.Throttle(), opener=ScriptedOpener([]), quota_file=path, wall_clock=lambda: 5000.0 + 3600)
+        self.assertGreater(later.throttle.paused_for("a.example"), 0)
+        after_reset = net.Http(net.Throttle(), opener=ScriptedOpener([]), quota_file=path, wall_clock=lambda: 5000.0 + net.QUOTA_PAUSE_SECONDS + 1)
+        self.assertEqual(after_reset.throttle.paused_for("a.example"), 0.0)

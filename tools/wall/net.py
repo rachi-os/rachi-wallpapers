@@ -6,6 +6,8 @@ and a cap on downloads per run.
 """
 
 import email.utils
+import json
+import os
 import random
 import time
 import tomllib
@@ -16,7 +18,7 @@ import urllib.robotparser
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .errors import NetworkError, NotFoundError
+from .errors import NetworkError, NotFoundError, QuotaError
 
 USER_AGENT = "rachi-wallpapers/0.1 (+https://github.com/Reckeck/rachi-wallpapers)"
 MAX_BYTES = 60 * 1024 * 1024
@@ -77,6 +79,23 @@ def parse_retry_after(value, now=None):
     return max(0, min(int((moment - current).total_seconds()), MAX_RETRY_AFTER))
 
 
+QUOTA_MARKERS = ("лимит скачиваний",)
+QUOTA_PAUSE_SECONDS = 12 * 3600
+
+
+def quota_exhausted(body):
+    """True when an error page says the download allowance is used up, e.g. zastavok.net after its anonymous limit."""
+    text = body.decode("utf-8", errors="replace").lower()
+    return any(marker in text for marker in QUOTA_MARKERS)
+
+
+def _error_body(error):
+    try:
+        return error.read(8192) or b""
+    except Exception:
+        return b""
+
+
 class Throttle:
     def __init__(self, config=None, slow=False, clock=time.monotonic, sleep=time.sleep, rng=None):
         self.config = config or DEFAULT_CONFIG
@@ -94,6 +113,10 @@ class Throttle:
         matches = [name for name in hosts if host == name or host.endswith("." + name)]
         base = hosts[max(matches, key=len)] if matches else self.config["default"]
         return base * self.factor
+
+    def pause(self, host, seconds, note):
+        self._paused_until[host] = self._clock() + seconds
+        self.notes.append(note)
 
     def paused_for(self, host):
         until = self._paused_until.get(host)
@@ -173,8 +196,14 @@ class Response:
 
 
 class Http:
-    def __init__(self, throttle=None, opener=None, backoff=BACKOFF_SECONDS, max_downloads=None):
+    def __init__(self, throttle=None, opener=None, backoff=BACKOFF_SECONDS, max_downloads=None, quota_file=None, wall_clock=time.time):
         self.throttle = throttle or Throttle()
+        self._quota_file = quota_file
+        self._wall_clock = wall_clock
+        for host, until in self._read_quota().items():
+            remaining = until - wall_clock()
+            if remaining > 0:
+                self.throttle.pause(host, remaining, f"{host}: download quota used up, left alone for {int(remaining // 60) + 1} more min")
         self._open = opener or urllib.request.urlopen
         self._backoff = backoff
         self._robots = {}
@@ -184,6 +213,27 @@ class Http:
     @property
     def cap_reached(self):
         return self.downloads >= self.max_downloads
+
+    def _read_quota(self):
+        if not self._quota_file:
+            return {}
+        try:
+            with open(self._quota_file, encoding="utf-8") as handle:
+                data = json.load(handle)
+        except (OSError, ValueError):
+            return {}
+        return {host: float(until) for host, until in data.items() if isinstance(until, (int, float))}
+
+    def _record_quota(self, host):
+        self.throttle.pause(host, QUOTA_PAUSE_SECONDS, f"{host}: download quota used up, left alone for {QUOTA_PAUSE_SECONDS // 3600} h")
+        if not self._quota_file:
+            return
+        data = self._read_quota()
+        data[host] = self._wall_clock() + QUOTA_PAUSE_SECONDS
+        temporary = f"{self._quota_file}.part"
+        with open(temporary, "w", encoding="utf-8") as handle:
+            json.dump(data, handle, indent=2)
+        os.replace(temporary, self._quota_file)
 
     def _open_checked(self, url, headers):
         parsed = urllib.parse.urlparse(url)
@@ -210,6 +260,9 @@ class Http:
                         throttle.sleep_for(host, wait if wait is not None else self._backoff[attempt])
                         continue
                     raise NetworkError(f"HTTP {error.code}, gave up after {attempt + 1} tries: {url}") from error
+                if error.code in (403, 404, 410) and quota_exhausted(_error_body(error)):
+                    self._record_quota(host)
+                    raise QuotaError(f"{host}: download quota used up, stopping this source until it resets: {url}") from error
                 if error.code in (404, 410):
                     raise NotFoundError(f"not found (HTTP {error.code}): {url}") from error
                 raise NetworkError(f"HTTP {error.code} for {url}") from error
