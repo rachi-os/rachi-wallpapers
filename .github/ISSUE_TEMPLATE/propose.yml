@@ -1,27 +1,19 @@
-name: Propose an image
-description: Suggest an image for a set without opening a pull request
-title: "propose: <genre> — <short title>"
+name: Propose a scene
+description: Suggest a scene or a direction for a set
+title: "propose: <genre> — <short idea>"
 labels: [proposal]
 body:
-  - type: input
-    id: source
-    attributes:
-      label: Link to the image at its source
-    validations:
-      required: true
   - type: input
     id: genre
     attributes:
       label: Genre
-      placeholder: mountains
+      placeholder: landscape
     validations:
       required: true
-  - type: checkboxes
-    id: rules
+  - type: textarea
+    id: idea
     attributes:
-      label: Rules
-      options:
-        - label: The licence is CC0, PDM, public domain by law or CC BY
-          required: true
-        - label: The original is at least 3840×2160
-          required: true
+      label: The idea
+      description: Composition, mood, palette. Do not attach or link images by other people as something to copy.
+    validations:
+      required: true
