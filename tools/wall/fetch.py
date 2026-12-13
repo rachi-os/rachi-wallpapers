@@ -37,6 +37,7 @@ class Query:
     limit: int = 10
     anime: bool = False
     general: bool = True
+    ai_art: bool = False
 
     @property
     def key(self):
@@ -124,7 +125,7 @@ class Fetcher:
         page, last_page = 1, 1
         while page <= min(last_page, MAX_SEARCH_PAGES):
             url = parsers.wallhaven_search_url(
-                query.q, query.atleast, query.ratios, query.sorting, query.general, query.anime, page
+                query.q, query.atleast, query.ratios, query.sorting, query.general, query.anime, page, query.ai_art
             )
             ids, last_page = parsers.parse_wallhaven_search(self._json(url))
             if not ids:

@@ -119,7 +119,7 @@ def parse_wallhaven_search(payload):
     return ids, last_page
 
 
-def wallhaven_search_url(query, atleast=None, ratios=None, sorting="toplist", general=True, anime=False, page=1):
+def wallhaven_search_url(query, atleast=None, ratios=None, sorting="toplist", general=True, anime=False, page=1, ai_art=False):
     categories = f"{int(general)}{int(anime)}0"
     params = {
         "q": query,
@@ -133,6 +133,8 @@ def wallhaven_search_url(query, atleast=None, ratios=None, sorting="toplist", ge
         params["atleast"] = atleast
     if ratios:
         params["ratios"] = ratios
+    if ai_art:
+        params["ai_art_filter"] = "0"
     return "https://wallhaven.cc/api/v1/search?" + urllib.parse.urlencode(params)
 
 

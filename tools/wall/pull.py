@@ -39,6 +39,7 @@ def load_queries(path):
                 limit=int(raw.get("limit", 10)),
                 anime=bool(raw.get("anime", False)),
                 general=bool(raw.get("general", True)),
+                ai_art=bool(raw.get("ai_art", False)),
             )
         )
     return queries
