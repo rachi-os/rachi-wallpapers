@@ -182,6 +182,12 @@ source tags contains a word, case-insensitively as a substring: for example "vid
 before the image is downloaded; sources without tags are not filtered. The words are not added to Wallhaven's
 search query: the filter is client-side only.
 
+Two more lists in `[filter]`: `exclude_exact_tags` matches a whole tag (`logo`, `text`, `soft gradient`, `toys`,
+`seashells`, …; a whole tag so that `text` does not catch `texture`), and `exclude_name_words` matches whole
+words of the title or page address, for sources without tags (zastavok.net: `plyazh`, `pesok`, `tsvetenie`, …).
+Vertical images (height above width) are always skipped. The lists follow the selection rules in
+[CONTRIBUTING.md](CONTRIBUTING.md#what-does-not-go-in).
+
 `queries.toml` lists the searches per genre. `pull --dry-run` shows what it would fetch. A Pexels query runs
 only when `PEXELS_API_KEY` is set. Pinterest is single-URL only, with no crawling, search or board pages:
 its terms forbid automated scraping, so `wall` fetches only the pins you pass to `fetch`.

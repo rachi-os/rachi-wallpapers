@@ -21,6 +21,24 @@ directly.
 | Quality | sharp at 100 %, smooth gradients | banding, visible noise that is not part of the design |
 | Content | abstract, minimal, landscapes, sci-fi, synthwave, atmospheric scenes | text, logos, watermarks, brands, people's likenesses |
 
+## What does not go in
+
+The maintainer's review of the first downloaded candidates gave these rules. A background is quiet, with depth
+and room for windows and icons; an image goes out when its main point is one of these:
+
+1. Text, logos, brands, inscriptions (an operating system logo, a word written in sand).
+2. A person, a face or a character as the subject; any vertical image.
+3. Video games, films, TV series, celebrities, fan art of them.
+4. Death, horror, religion: graves, skulls, creepy figures.
+5. Postcard and travel stock: bright resort beaches, deck chairs, seashells, tulip fields, blossom branches.
+6. A single object or animal as the subject: a parrot, a bottle shelf, a computer case, toys.
+7. Dated or schoolbook graphics: line meshes, wavy lines, a solar-system chart, a bare 3D mannequin, a flat
+   two-colour gradient.
+8. Clutter with no calm area.
+
+`./wall` applies what tags and words can tell (rules 1–6 in part, `[filter]` in `wall.toml`); the rest is the
+reviewer's eye.
+
 ## Adding a work by someone else
 
 A link from Pinterest or a wallpaper site is not a right to the image: a pin is usually someone else's work

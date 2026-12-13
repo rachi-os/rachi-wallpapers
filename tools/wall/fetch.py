@@ -59,6 +59,8 @@ class Fetcher:
         self.index = store.Index(root)
         self.rejected = rejected.Rejected(root)
         self.exclude_tags = contentfilter.load_exclude_tags(root)
+        self.exact_tags = contentfilter.load_exact_tags(root)
+        self.name_words = contentfilter.load_name_words(root)
         self.log = lambda text: None
         self._hashes = None
 
@@ -194,6 +196,17 @@ class Fetcher:
         if hit:
             self.log(f"skipped by filter {item.source}/{item.slug}: tag {hit[0]!r} matches {hit[1]!r}")
             return f"filtered: tag {hit[0]!r} matches {hit[1]!r}"
+        exact = contentfilter.excluded_exact_tag(item.extra.get("tags"), self.exact_tags)
+        if exact:
+            self.log(f"skipped by filter {item.source}/{item.slug}: tag {exact!r}")
+            return f"filtered: tag {exact!r}"
+        word = contentfilter.excluded_name_word(f"{item.title} {item.slug} {item.page_url}", self.name_words)
+        if word:
+            self.log(f"skipped by filter {item.source}/{item.slug}: word {word!r}")
+            return f"filtered: word {word!r}"
+        if item.width and item.height and item.height > item.width:
+            self.log(f"skipped by filter {item.source}/{item.slug}: vertical {item.width}x{item.height}")
+            return f"filtered: vertical {item.width}x{item.height}"
         return None
 
     def fetch_url(self, url, force=False, min_size=None, genre=None):
@@ -281,6 +294,8 @@ class Fetcher:
             width, height = imaging.identify(str(part), coder)
             if min_size and (width < min_size[0] or height < min_size[1]):
                 return {"skip": f"{width}x{height} is below {min_size[0]}x{min_size[1]}"}
+            if height > width:
+                return {"skip": f"filtered: vertical {width}x{height}", "remember": True}
             digest = hashlib.sha256(part.read_bytes()).hexdigest()
             if self.rejected.has_sha(digest):
                 return {"skip": "rejected: same bytes as a rejected image", "remember": True}

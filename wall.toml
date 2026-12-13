@@ -25,3 +25,16 @@ exclude_tags = [
   "mass effect", "resident evil", "life is strange", "how to train your dragon",
   "tombstone", "gravestone", "graveyard", "graves", "cemetery", "skull", "creepy", "horror", "celebrity", "actress",
 ]
+# Whole tags (equal, not substring): text and logos, flat gradients, toys, beach postcards.
+exclude_exact_tags = [
+  "logo", "windows logo", "windows 10", "windows 11", "typography", "text", "quote", "neon sign",
+  "soft gradient", "solid color", "wavy lines", "plexus", "solar system",
+  "toys", "action figures", "pokémon", "walter wick", "can you see what i see?",
+  "seashells", "deck chairs", "religion", "death",
+]
+# Whole words of the title or the page address, for sources without tags (zastavok.net).
+exclude_name_words = [
+  "plyazh", "pesok", "shezlong", "shezlongi", "tyulpany", "tyulpan", "sakura", "tsvetenie", "nadpis",
+  "kladbishche", "cherep",
+]
+# Vertical images (height > width) are always skipped: they are not desktop backgrounds.

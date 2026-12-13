@@ -20,7 +20,7 @@ def make_image(path, kind="a", comment=None, size="320x180"):
     """Generate a test image with magick. kinds: a (horizontal gradient), b (vertical), dark, light."""
     args = {
         "a": ["gradient:black-white"],
-        "b": ["gradient:black-white", "-rotate", "90"],
+        "b": ["gradient:black-white", "-rotate", "90", "-resize", "320x180!"],
         "plasma": ["-seed", "7", "plasma:fractal"],
         "dark": ["xc:#101820"],
         "light": ["xc:#f0e8d8"],
