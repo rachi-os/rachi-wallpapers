@@ -5,6 +5,7 @@
             Nothing is downloaded: a missing asset is reported, a differing digest is an error.
 --sample    N random entries are downloaded again from their original source and hashed.
 
+The store (wall.toml) gives the sources file and the licence policy.
 Nothing here writes to a release, to sources.toml or to local/. `gh` and the downloads are injected.
 """
 
@@ -12,11 +13,10 @@ import hashlib
 import random
 import re
 import tempfile
-import tomllib
 from datetime import date
 from pathlib import Path
 
-from . import publish
+from . import publish, store, stores
 from .errors import EXIT_NETWORK, EXIT_OK, NetworkError, NotFoundError, UsageError, WallError
 
 EXIT_PROBLEM = 1
@@ -25,9 +25,8 @@ CC_BY = re.compile(r"CC-BY-\d\.\d")
 SCREEN_SUFFIX = ".screen.webp"
 
 
-def active_images(root):
-    path = Path(root) / "sources.toml"
-    images = tomllib.loads(path.read_text(encoding="utf-8")).get("image", []) if path.is_file() else []
+def active_images(root, sources=None):
+    images = store.read_images(store.sources_path(root, sources))
     return [image for image in images if not image.get("withdrawn")]
 
 
@@ -42,6 +41,8 @@ def licence_problem(image):
         return None
     if CC_BY.fullmatch(licence):
         return None if author else f"{licence} needs the author"
+    if licence == "unknown":
+        return owner_exception_problem(image, author)
     if licence == "permission":
         if not author:
             return "permission needs the author"
@@ -53,14 +54,33 @@ def licence_problem(image):
     return f"licence {licence!r} is not allowed (CC0-1.0, PDM-1.0, CC-BY-x.y with author, or permission with author and date)"
 
 
-def check_licences(root):
-    images = active_images(root)
-    problems = [{"id": label(image), "problem": text} for image in images if (text := licence_problem(image))]
-    return {"checked": len(images), "forbidden": problems}
+def is_owner_exception(image):
+    return image.get("licence") == "unknown" and image.get("exception") == "owner"
 
 
-def check_releases(root, publisher):
-    images = active_images(root)
+def owner_exception_problem(image, author):
+    """An unknown licence passes only as a dated owner exception that names its author and source."""
+    if image.get("exception") != "owner":
+        return "licence 'unknown' needs exception = \"owner\" with exception_date"
+    try:
+        date.fromisoformat(str(image.get("exception_date", "")))
+    except ValueError:
+        return "owner exception needs exception_date (YYYY-MM-DD)"
+    if not author or not (image.get("source") or "").strip():
+        return "owner exception needs the author and the source"
+    return None
+
+
+def check_licences(root, sources=None, open_policy=True):
+    """open_policy False (a store with licences = "any") accepts every entry."""
+    images = active_images(root, sources)
+    problems = [{"id": label(image), "problem": text} for image in images if open_policy and (text := licence_problem(image))]
+    exceptions = sum(1 for image in images if is_owner_exception(image) and not licence_problem(image))
+    return {"checked": len(images), "forbidden": problems, "owner_exceptions": exceptions}
+
+
+def check_releases(root, publisher, sources=None):
+    images = active_images(root, sources)
     ok, missing, mismatched = [], [], []
     for image in images:
         sha = image.get("sha256")
@@ -95,8 +115,8 @@ def download_sha256(fetcher, source):
     raise last_error
 
 
-def check_sample(root, count, seed, hasher):
-    images = [image for image in active_images(root) if image.get("sha256")]
+def check_sample(root, count, seed, hasher, sources=None):
+    images = [image for image in active_images(root, sources) if image.get("sha256")]
     chosen = random.Random(seed).sample(images, min(count, len(images)))
     matched, mismatched, failed = [], [], []
     for image in chosen:
@@ -125,18 +145,20 @@ def exit_code(report):
     return EXIT_OK
 
 
-def run(root, licences=False, releases=False, sample=None, seed=None, publisher=None, hasher=None):
+def run(root, licences=False, releases=False, sample=None, seed=None, publisher=None, hasher=None, store=None):
     if not (licences or releases or sample):
         raise UsageError("verify needs --licences, --releases or --sample N")
     if sample is not None and sample < 1:
         raise UsageError("--sample must be at least 1")
+    chosen = store or stores.BUILT_IN
+    sources = chosen.sources
     report = {}
     if licences:
-        report["licences"] = check_licences(root)
+        report["licences"] = check_licences(root, sources, chosen.open_policy)
     if releases:
-        report["releases"] = check_releases(root, publisher or publish.Publisher())
+        report["releases"] = check_releases(root, publisher or publish.Publisher(repo=chosen.repo), sources)
     if sample:
-        report["sample"] = check_sample(root, sample, seed, hasher)
+        report["sample"] = check_sample(root, sample, seed, hasher, sources)
     report["ok"] = exit_code(report) == EXIT_OK
     return report
 
@@ -146,7 +168,7 @@ def format_report(report):
     if "licences" in report:
         part = report["licences"]
         lines += [f"forbidden {item['id']}: {item['problem']}" for item in part["forbidden"]]
-        lines.append(f"licences: {part['checked']} checked, {len(part['forbidden'])} forbidden")
+        lines.append(f"licences: {part['checked']} checked, {len(part['forbidden'])} forbidden, {part['owner_exceptions']} owner exceptions")
     if "releases" in report:
         part = report["releases"]
         lines += [f"missing   {item['release']}/{item['sha256']}.* ({item['id']}): not uploaded yet" for item in part["missing"]]

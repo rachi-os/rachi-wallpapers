@@ -15,9 +15,11 @@ import json
 import os
 import re
 import shutil
+import tomllib
 from pathlib import Path
 
 LOCAL = "local"
+DEFAULT_SOURCES = "sources.toml"
 SHA_NAME = re.compile(r"^([0-9a-f]{64})(?:\.|$)")
 
 
@@ -31,6 +33,17 @@ def inbox_dir(root):
 
 def objects_dir(root):
     return local_dir(root) / "objects"
+
+
+def sources_path(root, option=None):
+    """The sources file to use: the option (relative to root, or absolute), else sources.toml."""
+    return Path(root) / (option or DEFAULT_SOURCES)
+
+
+def read_images(path):
+    """The [[image]] entries of a sources file; a missing file has none."""
+    path = Path(path)
+    return tomllib.loads(path.read_text(encoding="utf-8")).get("image", []) if path.is_file() else []
 
 
 def entry_dir(root, source, slug):

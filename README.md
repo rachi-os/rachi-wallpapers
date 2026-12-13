@@ -114,10 +114,32 @@ whose scene still renders, and only when the maintainer runs it.
 ./wall add <inbox-slug> --genre <g> (--licence <SPDX|Pexels-License> | --permission-date YYYY-MM-DD) [--author …] [--base]
 ./wall set build <name>                     # local/sets/<name>.json: ids and sha256s from sources.toml, copies nothing
 ./wall gc [--dry-run]                       # objects no inbox entry and no set refers to
-./wall publish [--dry-run]                  # upload the sources.toml objects to the releases (see Publishing)
+./wall publish [--store name] [--dry-run]    # upload the sources.toml objects to the releases (see Publishing)
 ```
 
 Every command takes `--json`. Exit codes: 0 ok, 2 usage, 3 not found or unsupported, 4 network.
+
+### Stores
+
+A store is a GitHub repository whose `objects-<hex>` releases hold the images, plus the sources file that lists
+them. Stores are the `[[store]]` blocks of `wall.toml` (`name`, `repo`, `sources`, `visibility`, `licences`); a new
+store is a new block and nothing else. `add`, `publish`, `verify` and `set build` take `--store NAME` (default
+`public`).
+
+- `public`: this repository, `sources.toml`, `licences = "open"`: the licences in CONTRIBUTING.md.
+- `private`: a separate private repository for the maintainer's own use, `licences = "any"`. Its list is
+  `local/sources-private.toml`, kept in the git-ignored `local/` folder (it holds only ids, genres, source links
+  and hashes, never an image).
+
+An **owner exception** is an image of unknown licence that the maintainer puts in the public store anyway:
+`licence = "unknown"`, `exception = "owner"` and `exception_date`, added with `./wall add … --owner-exception DATE`.
+Each one is listed with its source and author, so the author can ask for removal (`withdrawn`); `verify
+--licences` counts them separately and still refuses an unknown licence without the exception.
+
+```sh
+./wall add --all-inbox --store private --licence unknown                       # every inbox entry no store has yet
+./wall add --all-inbox --pick 40 --spread genres --owner-exception 2026-12-13 --dry-run   # round robin over genres; prints names
+```
 
 ### Publishing
 

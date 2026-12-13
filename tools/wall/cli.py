@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, addentry, crawl, library, net, publish, pull, rejected, review, sets, store, verify
+from . import __version__, addentry, bulkadd, crawl, library, net, publish, pull, rejected, review, sets, store, stores, verify
 from .errors import EXIT_NETWORK, EXIT_NOT_FOUND, EXIT_OK, EXIT_USAGE, WallError
 from .fetch import Fetcher, Query, check_size
 
@@ -24,6 +24,8 @@ class _UsageExit(Exception):
 def build_parser():
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--json", action="store_true", help="machine-readable output")
+    store_option = argparse.ArgumentParser(add_help=False)
+    store_option.add_argument("--store", help="storage repository of wall.toml (default: public)")
     network = argparse.ArgumentParser(add_help=False)
     network.add_argument("--slow", action="store_true", help="double every request interval")
     network.add_argument("--max-downloads", type=int, default=None, help="images downloaded per run (default from wall.toml, 200)")
@@ -58,9 +60,14 @@ def build_parser():
     reject.add_argument("--reason", default="", help="why, kept in local/rejected.json")
     reject.add_argument("--dry-run", action="store_true", help="show what would be rejected, change nothing")
 
-    add = sub.add_parser("add", parents=[common], help="add an inbox entry to sources.toml")
-    add.add_argument("slug")
-    add.add_argument("--genre", required=True)
+    add = sub.add_parser("add", parents=[common, store_option], help="add an inbox entry to the store's sources file")
+    add.add_argument("slug", nargs="?")
+    add.add_argument("--genre", help="required for one entry; --all-inbox takes each entry's own genre")
+    add.add_argument("--all-inbox", action="store_true", help="add every inbox entry not in any store yet")
+    add.add_argument("--pick", type=int, metavar="N", help="with --all-inbox: only N entries")
+    add.add_argument("--spread", choices=["genres"], help="with --pick: round robin across genres in `wall list` order")
+    add.add_argument("--dry-run", action="store_true", help="with --all-inbox: print the picked names, write nothing")
+    add.add_argument("--owner-exception", metavar="DATE", help="YYYY-MM-DD: unknown licence kept as an owner exception")
     add.add_argument("--licence", help='SPDX id, or "Pexels-License"')
     add.add_argument("--permission-date", help="YYYY-MM-DD, when the author allowed it")
     add.add_argument("--author")
@@ -83,9 +90,9 @@ def build_parser():
     zastavok.add_argument("--limit", type=int, default=10)
     zastavok.add_argument("--atleast")
 
-    set_parser = sub.add_parser("set", parents=[common], help="sets of images by id and sha256")
+    set_parser = sub.add_parser("set", parents=[common, store_option], help="sets of images by id and sha256")
     set_sub = set_parser.add_subparsers(dest="set_command", parser_class=Parser, required=True)
-    set_build = set_sub.add_parser("build", parents=[common])
+    set_build = set_sub.add_parser("build", parents=[common, store_option])
     set_build.add_argument("name")
 
     gc = sub.add_parser("gc", parents=[common], help="delete objects no entry and no set refers to")
@@ -94,9 +101,9 @@ def build_parser():
     rename = sub.add_parser("rename", parents=[common], help="give an entry another readable name")
     rename.add_argument("name")
     rename.add_argument("new_name")
-    publish_parser = sub.add_parser("publish", parents=[common], help="upload the sources.toml objects to the objects-<hex> releases (write access)")
+    publish_parser = sub.add_parser("publish", parents=[common, store_option], help="upload the sources.toml objects to the objects-<hex> releases (write access)")
     publish_parser.add_argument("--dry-run", action="store_true", help="print the plan, upload nothing")
-    verify_parser = sub.add_parser("verify", parents=[common, network], help="read-only checks for CI: --licences, --releases, --sample N (exit 0 ok, 1 mismatch or forbidden, 2 bad input, 4 source unreachable)")
+    verify_parser = sub.add_parser("verify", parents=[common, network, store_option], help="read-only checks for CI: --licences, --releases, --sample N (exit 0 ok, 1 mismatch or forbidden, 2 bad input, 4 source unreachable)")
     verify_parser.add_argument("--licences", action="store_true", help="every entry has an allowed licence and its credit")
     verify_parser.add_argument("--releases", action="store_true", help="sources.toml sha256 against the release assets' digest (no download)")
     verify_parser.add_argument("--sample", type=int, metavar="N", help="download N random entries from their source and compare sha256")
@@ -207,8 +214,17 @@ def run(args, root=ROOT, log=lambda text: print(text, file=sys.stderr)):
         emit(args, result, "\n".join(lines))
         return EXIT_OK
     if command == "add":
-        result = addentry.add(root, args.slug, args.genre, args.licence, args.permission_date, args.author, args.base, args.image_id, args.title)
-        emit(args, result, f"added {result['id']} to sources.toml\n{result['entry']}")
+        chosen = stores.get_store(root, args.store)
+        if args.all_inbox:
+            if args.slug or args.genre:
+                raise addentry.UsageError("--all-inbox takes no slug and no --genre")
+            summary = bulkadd.add_all(root, chosen, args.licence, args.owner_exception, args.pick, args.spread, args.dry_run)
+            emit(args, summary, bulkadd.format_summary(summary))
+            return EXIT_OK
+        if not args.slug or not args.genre:
+            raise addentry.UsageError("add needs a slug and --genre (or --all-inbox)")
+        result = addentry.add(root, args.slug, args.genre, args.licence, args.permission_date, args.author, args.base, args.image_id, args.title, chosen, args.owner_exception)
+        emit(args, result, f"added {result['id']} to store {result['store']}\n{result['entry']}")
         return EXIT_OK
     if command == "pull":
         queries = pull.load_queries(args.queries)
@@ -245,7 +261,7 @@ def run(args, root=ROOT, log=lambda text: print(text, file=sys.stderr)):
         emit(args, {"results": results, "notes": fetcher.http.throttle.notes}, "\n".join(format_result(item) for item in results))
         return results_code(results)
     if command == "set":
-        result = sets.build_set(root, args.name)
+        result = sets.build_set(root, args.name, stores.get_store(root, args.store).sources)
         emit(args, result, f"wrote {result['path']}: {result['images']} images, {result['present']} present locally; nothing copied")
         return EXIT_OK
     if command == "gc":
@@ -263,7 +279,8 @@ def run(args, root=ROOT, log=lambda text: print(text, file=sys.stderr)):
         emit(args, result, f"renamed {result['old']} to {result['new']}")
         return EXIT_OK
     if command == "publish":
-        summary = publish.publish(root, dry_run=args.dry_run)
+        chosen = stores.get_store(root, args.store)
+        summary = publish.publish(root, dry_run=args.dry_run, sources=chosen.sources, repo=chosen.repo)
         emit(args, summary, publish.format_summary(summary))
         return EXIT_OK
     if command == "verify":
@@ -271,8 +288,9 @@ def run(args, root=ROOT, log=lambda text: print(text, file=sys.stderr)):
         if args.sample:
             fetcher = make_fetcher(args, root)
             hasher = lambda source: verify.download_sha256(fetcher, source)  # noqa: E731
-        publisher = publish.Publisher(throttle=net.Throttle(net.load_config(root), slow=args.slow)) if args.releases else None
-        report = verify.run(root, args.licences, args.releases, args.sample, args.seed, publisher, hasher)
+        chosen = stores.get_store(root, args.store)
+        publisher = publish.Publisher(throttle=net.Throttle(net.load_config(root), slow=args.slow), repo=chosen.repo) if args.releases else None
+        report = verify.run(root, args.licences, args.releases, args.sample, args.seed, publisher, hasher, chosen)
         emit(args, report, verify.format_report(report))
         return verify.exit_code(report)
     if command == "migrate-store":

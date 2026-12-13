@@ -61,6 +61,13 @@ review only (`./wall review`). Fetching an image gives no right to use it: `./wa
 licence is unknown unless you pass the author's licence (`--licence`) or the date of their permission
 (`--permission-date`).
 
+### Owner exceptions
+
+An image of unknown licence can sit in the public list only as an owner exception: the maintainer adds it with
+`./wall add … --owner-exception YYYY-MM-DD`, and the entry says `licence = "unknown"`, `exception = "owner"`, the
+date, the author and the source link. If you are the author, ask for removal and the entry is marked `withdrawn`.
+`./wall verify --licences` counts these separately and refuses an unknown licence without the exception.
+
 ## Genres
 
 `minimal`, `abstract`, `gradient`, `landscape`, `night`, `space`, `synthwave`, `scifi`, `atmosphere`. A new

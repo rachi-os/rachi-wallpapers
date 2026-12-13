@@ -38,3 +38,20 @@ exclude_name_words = [
   "kladbishche", "cherep",
 ]
 # Vertical images (height > width) are always skipped: they are not desktop backgrounds.
+
+# Storage repositories (see README, "Stores"): the releases hold the objects, `sources` lists the images.
+# `licences = "open"`: the ADR list, permission and dated owner exceptions. `"any"`: unknown allowed (private stores only).
+# The private sources file lives in the git-ignored local/ folder.
+[[store]]
+name = "public"
+repo = "Reckeck/rachi-wallpapers"
+sources = "sources.toml"
+visibility = "public"
+licences = "open"
+
+[[store]]
+name = "private"
+repo = "Reckeck/rachi-wallpapers-private"
+sources = "local/sources-private.toml"
+visibility = "private"
+licences = "any"

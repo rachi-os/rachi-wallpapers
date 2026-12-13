@@ -12,7 +12,6 @@ import hashlib
 import json
 import subprocess
 import time
-import tomllib
 from pathlib import Path
 
 from . import net, store
@@ -45,10 +44,9 @@ def release_tag(sha):
     return f"objects-{sha[0]}"
 
 
-def plan(root, verify=file_sha256):
+def plan(root, verify=file_sha256, sources=None):
     """The files to publish: one item per sources.toml image (not withdrawn), original then screen preview."""
-    sources = Path(root) / "sources.toml"
-    images = tomllib.loads(sources.read_text(encoding="utf-8")).get("image", []) if sources.is_file() else []
+    images = store.read_images(store.sources_path(root, sources))
     items = []
     seen = set()
     for image in images:
@@ -138,10 +136,10 @@ def decide(publisher, items):
     return actions, missing_releases
 
 
-def publish(root, dry_run=False, runner=gh_runner, throttle=None, sleep=None, verify=file_sha256):
+def publish(root, dry_run=False, runner=gh_runner, throttle=None, sleep=None, verify=file_sha256, sources=None, repo=REPO):
     pause = sleep or time.sleep
-    items = plan(root, verify)
-    publisher = Publisher(runner, throttle or net.Throttle(net.load_config(root)))
+    items = plan(root, verify, sources)
+    publisher = Publisher(runner, throttle or net.Throttle(net.load_config(root)), repo)
     actions, missing_releases = decide(publisher, items)
     summary = {
         "dry_run": dry_run,

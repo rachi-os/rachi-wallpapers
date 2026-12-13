@@ -3,7 +3,6 @@
 import hashlib
 import os
 import re
-import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -11,11 +10,10 @@ from . import library, names, store
 from .errors import NotFoundError, UsageError
 
 
-def build_set(root, name):
+def build_set(root, name, sources=None):
     if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", name):
         raise UsageError("set name: lowercase letters, digits, . _ -")
-    sources = Path(root) / "sources.toml"
-    images = tomllib.loads(sources.read_text(encoding="utf-8")).get("image", []) if sources.is_file() else []
+    images = store.read_images(store.sources_path(root, sources))
     listed = [
         {"id": item["id"], "sha256": item["sha256"], "present": store.has_object(root, item["sha256"])}
         for item in images
