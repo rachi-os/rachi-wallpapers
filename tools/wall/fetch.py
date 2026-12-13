@@ -8,7 +8,7 @@ import urllib.parse
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from . import crawl, imaging, names, parsers, store
+from . import contentfilter, crawl, imaging, names, parsers, rejected, store
 from .errors import NetworkError, NotFoundError, UsageError
 
 PEXELS_HINT = "set PEXELS_API_KEY (a free key from https://www.pexels.com/api/) to use Pexels"
@@ -57,6 +57,9 @@ class Fetcher:
         self.http = http
         self.env = os.environ if env is None else env
         self.index = store.Index(root)
+        self.rejected = rejected.Rejected(root)
+        self.exclude_tags = contentfilter.load_exclude_tags(root)
+        self.log = lambda text: None
         self._hashes = None
 
     # ------------------------------------------------------------ resolving
@@ -132,9 +135,8 @@ class Fetcher:
         """`q` is a zastavok.net category URL; wallpaper pages are listed slowly, one listing page at a time."""
         atleast = check_size(query.atleast) if query.atleast else None
         for page in crawl.zastavok_pages(self, query.q, atleast):
-            number = (re.findall(r"/(\d{3,})(?:-|\.|/|$)", urllib.parse.urlparse(page["url"]).path) or ["0"])[-1]
             yield Candidate(
-                "zastavok", f"zastavok-{number}", "zastavok:" + parsers.normalise_url(page["url"]),
+                "zastavok", parsers.zastavok_slug(page["url"]), "zastavok:" + parsers.normalise_url(page["url"]),
                 lambda url=page["url"]: self.resolve_zastavok(url),
             )
 
@@ -177,6 +179,23 @@ class Fetcher:
                     self._hashes.append((int(info["ahash"], 16), sha))
         return self._hashes
 
+    def is_rejected(self, source, slug):
+        """True (and a log line) when the owner rejected this source id; no request is needed to know."""
+        if self.rejected.has_slug(source, slug):
+            self.log(f"skipped rejected {source}/{slug}")
+            return True
+        return False
+
+    def _blocked(self, item):
+        """Why an item must not be downloaded, known before any image request; else None."""
+        if self.is_rejected(item.source, item.slug):
+            return "rejected"
+        hit = contentfilter.excluded_tag(item.extra.get("tags"), self.exclude_tags)
+        if hit:
+            self.log(f"skipped by filter {item.source}/{item.slug}: tag {hit[0]!r} matches {hit[1]!r}")
+            return f"filtered: tag {hit[0]!r} matches {hit[1]!r}"
+        return None
+
     def fetch_url(self, url, force=False, min_size=None, genre=None):
         try:
             kind, key = parsers.classify_url(url)
@@ -193,6 +212,9 @@ class Fetcher:
 
     def fetch_item(self, item, force=False, min_size=None, genre=None):
         result = {"source": item.source, "slug": item.slug, "page_url": item.page_url}
+        blocked = self._blocked(item)
+        if blocked:
+            return {**result, "status": "skipped", "reason": blocked}
         keys = [parsers.item_key(item), "url:" + parsers.normalise_url(item.image_url)]
         own = self.index.get(keys[0]) or {}
         existing = own.get("entry") if own.get("entry") and self.entry_exists(own["entry"]) else None
@@ -207,6 +229,9 @@ class Fetcher:
                     return {**result, "status": "skipped", "reason": known[1]}
                 if known and known[0] in ("entry", "object"):
                     sha = self.index.get(key)["sha256"]
+                    if self.rejected.has_sha(sha):
+                        self.log(f"skipped rejected {item.source}/{item.slug}: same bytes as a rejected image")
+                        return {**result, "status": "skipped", "reason": "rejected: same bytes as a rejected image"}
                     name = self._write_entry(item, sha, genre=genre, reuse=existing)
                     self._link(keys, name, sha)
                     return {**result, "status": "new", "name": name.split("/", 1)[1], "reason": "object already in the store, no download", "sha256": sha}
@@ -217,6 +242,8 @@ class Fetcher:
         except OSError as error:
             return {**result, "status": "failed", "error": f"file error: {error}", "code": NetworkError.code}
         if outcome.get("skip"):
+            if outcome["skip"].startswith("rejected"):
+                self.log(f"skipped rejected {item.source}/{item.slug}: {outcome['skip']}")
             if outcome.get("remember"):
                 for key in keys:
                     self.index.set(key, {"skipped": outcome["skip"]})
@@ -255,6 +282,8 @@ class Fetcher:
             if min_size and (width < min_size[0] or height < min_size[1]):
                 return {"skip": f"{width}x{height} is below {min_size[0]}x{min_size[1]}"}
             digest = hashlib.sha256(part.read_bytes()).hexdigest()
+            if self.rejected.has_sha(digest):
+                return {"skip": "rejected: same bytes as a rejected image", "remember": True}
             if store.has_object(self.root, digest):
                 return {"sha256": digest, "image_url": used_url, "note": "same bytes as an object already in the store"}
             paths = store.object_paths(self.root, digest, extension)
@@ -272,6 +301,10 @@ class Fetcher:
     def _process_object(self, digest, extension, coder, width, height, paths, used_url, force):
         imaging.make_preview(str(paths["original"]), coder, str(paths["thumb"]), 480, 75)
         ahash = imaging.average_hash(str(paths["thumb"]))
+        if self.rejected.near(ahash, NEAR_DUPLICATE_DISTANCE):
+            for path in paths.values():
+                path.unlink(missing_ok=True)
+            return {"skip": "rejected: near-duplicate of a rejected image", "remember": True}
         if not force:
             for other, other_sha in self._known_hashes():
                 if imaging.hamming(ahash, other) <= NEAR_DUPLICATE_DISTANCE:

@@ -109,6 +109,7 @@ whose scene still renders, and only when the maintainer runs it.
 ./wall crawl zastavok <category-url> [--limit N] [--atleast 3840x2160]
 ./wall review                               # writes local/review.html
 ./wall list                                 # the inbox entries
+./wall reject <name>... [--from-file f] [--reason text] [--dry-run]   # moves entries to local/rejected, never pulled again
 ./wall add <inbox-slug> --genre <g> (--licence <SPDX|Pexels-License> | --permission-date YYYY-MM-DD) [--author …] [--base]
 ./wall set build <name>                     # local/sets/<name>.json: ids and sha256s from sources.toml, copies nothing
 ./wall gc [--dry-run]                       # objects no inbox entry and no set refers to
@@ -152,6 +153,8 @@ local/inbox/<source>/<slug>/meta.json      one entry per source id: page, author
 local/index.json                           source id -> sha256; checked before any download
 local/sets/<name>.json                     sets by id and sha256
 local/state.json                           progress of `wall pull`
+local/rejected/<source>/<name>/meta.json   entries moved out of the inbox by `wall reject`
+local/rejected.json                        what was rejected: source, slug, page_url, image_url, sha256, ahash, name, reason, rejected_at
 local/review.html                          the review page
 ```
 
@@ -163,6 +166,21 @@ later set that keeps an image points at the same object.
 The review flow: `./wall pull` (or `fetch`/`search`/`crawl`), open `local/review.html` in a browser, look at
 the previews, find the author's licence or ask for permission (CONTRIBUTING.md), then `./wall add`.
 `wall` does not compute colours; a separate RachiOS tool does.
+
+Rejecting: `./wall reject <name>…` takes readable inbox names (see `wall list`; `--from-file` reads one name
+per line, the first tab-separated column, blank and `#` lines ignored). It moves the entry folder to
+`local/rejected/<source>/<name>/`, removes its link from `local/library`, drops it from `local/index.json` and
+appends a record to `local/rejected.json`. Nothing is deleted: the object files stay in `local/objects` until
+`./wall gc`, which counts them as unreferenced. Unknown names are reported and skipped; `--dry-run` changes
+nothing. From then on `pull`, `search`, `crawl` and `fetch` skip the image: by source and slug before any
+request for it, and after a download by sha256 or by near-duplicate average hash (the same distance ≤ 5), with
+the log line `skipped rejected …`. `review.html` shows only the count of rejected images in its header.
+
+Content filter: `[filter] exclude_tags` in `wall.toml` (default list built in) skips an image when one of its
+source tags contains a word, case-insensitively as a substring: for example "video game", "movie", "skull",
+"celebrity". Tags are known from Wallhaven's detail request (the search answer has none), so the check runs
+before the image is downloaded; sources without tags are not filtered. The words are not added to Wallhaven's
+search query: the filter is client-side only.
 
 `queries.toml` lists the searches per genre. `pull --dry-run` shows what it would fetch. A Pexels query runs
 only when `PEXELS_API_KEY` is set. Pinterest is single-URL only, with no crawling, search or board pages:

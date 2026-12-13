@@ -44,6 +44,9 @@ def crawl_zastavok(fetcher, category_url, limit, atleast=None, force=False):
         if known and known[0] in ("entry", "skipped") and not force:
             results.append({"url": page["url"], "status": "skipped", "reason": "already known"})
             continue
+        if fetcher.is_rejected("zastavok", parsers.zastavok_slug(page["url"])):
+            results.append({"url": page["url"], "status": "skipped", "reason": "rejected"})
+            continue
         followed += 1
         results.append(fetcher.fetch_url(page["url"], force=force, min_size=atleast))
     return results

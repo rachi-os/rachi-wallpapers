@@ -59,6 +59,7 @@ def run(queries, fetcher, root, dry_run=False, limit_cap=None, again=False, log=
     if again:
         state["queries"] = {}
     genres, notes, planned = {}, [], set()
+    fetcher.log = log
     for query in queries:
         bucket = genres.setdefault(query.genre, _empty())
         limit = min(query.limit, limit_cap) if limit_cap else query.limit
@@ -76,6 +77,9 @@ def run(queries, fetcher, root, dry_run=False, limit_cap=None, again=False, log=
                 known = fetcher.lookup(candidate.key)
                 if known and known[0] in ("entry", "skipped"):
                     bucket["skipped"].append({"id": name, "reason": "already known"})
+                    continue
+                if fetcher.is_rejected(candidate.source, candidate.slug):
+                    bucket["skipped"].append({"id": name, "reason": "rejected"})
                     continue
                 if dry_run:
                     if candidate.key in planned:

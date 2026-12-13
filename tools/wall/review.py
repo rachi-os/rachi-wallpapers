@@ -4,7 +4,7 @@ import html
 import os
 from pathlib import Path
 
-from . import store
+from . import rejected, store
 
 STYLE = """
 body{margin:0;padding:24px;background:#14161a;color:#d8dbe0;font:14px/1.4 system-ui,sans-serif}
@@ -33,7 +33,7 @@ def build(root):
     for sha, same in by_sha.items():
         groups.setdefault(same[0]["source"], []).append(same)
     parts = [f"<!doctype html><meta charset=utf-8><title>wall review</title><style>{STYLE}</style>"]
-    parts.append(f"<h1>Inbox review</h1><div class=meta>{len(by_sha)} images from {len(groups)} sources. Local only; nothing here is licensed for the set until `wall add`.</div>")
+    parts.append(f"<h1>Inbox review</h1><div class=meta>{len(by_sha)} images from {len(groups)} sources. {len(rejected.load_records(root))} rejected. Local only; nothing here is licensed for the set until `wall add`.</div>")
     for source in sorted(groups):
         parts.append(f"<h2>{html.escape(source)} ({len(groups[source])})</h2><div class=grid>")
         for same in groups[source]:

@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, addentry, crawl, library, net, publish, pull, review, sets, store
+from . import __version__, addentry, crawl, library, net, publish, pull, rejected, review, sets, store
 from .errors import EXIT_NETWORK, EXIT_NOT_FOUND, EXIT_OK, EXIT_USAGE, WallError
 from .fetch import Fetcher, Query, check_size
 
@@ -51,6 +51,12 @@ def build_parser():
 
     sub.add_parser("review", parents=[common], help="write local/review.html")
     sub.add_parser("list", parents=[common], help="list the inbox entries")
+
+    reject = sub.add_parser("reject", parents=[common], help="move inbox entries to local/rejected; pull never brings them back")
+    reject.add_argument("names", nargs="*", help="readable inbox names (see `wall list`)")
+    reject.add_argument("--from-file", help="a file with one name per line (first tab-separated column; blank and # lines ignored)")
+    reject.add_argument("--reason", default="", help="why, kept in local/rejected.json")
+    reject.add_argument("--dry-run", action="store_true", help="show what would be rejected, change nothing")
 
     add = sub.add_parser("add", parents=[common], help="add an inbox entry to sources.toml")
     add.add_argument("slug")
@@ -100,7 +106,10 @@ def make_fetcher(args, root):
     throttle = net.Throttle(config, slow=args.slow)
     quota_file = Path(root) / "local" / "quota.json"
     quota_file.parent.mkdir(parents=True, exist_ok=True)
-    return Fetcher(root, net.Http(throttle, max_downloads=cap, quota_file=str(quota_file)))
+    fetcher = Fetcher(root, net.Http(throttle, max_downloads=cap, quota_file=str(quota_file)))
+    if not args.json:
+        fetcher.log = lambda text: print(text, file=sys.stderr)
+    return fetcher
 
 
 def emit(args, data, text):
@@ -156,6 +165,9 @@ def run(args, root=ROOT, log=lambda text: print(text, file=sys.stderr)):
             if known and known[0] in ("entry", "skipped"):
                 results.append({"slug": candidate.slug, "source": candidate.source, "status": "skipped", "reason": "already known"})
                 continue
+            if fetcher.is_rejected(candidate.source, candidate.slug):
+                results.append({"slug": candidate.slug, "source": candidate.source, "status": "skipped", "reason": "rejected"})
+                continue
             try:
                 item = candidate.resolve()
             except WallError as error:
@@ -176,6 +188,18 @@ def run(args, root=ROOT, log=lambda text: print(text, file=sys.stderr)):
             for entry in entries
         ]
         emit(args, {"entries": rows}, "\n".join(f"{row['source']}/{row['name']}  {row['width']}x{row['height']}  {row['licence']}  {row['title']}" for row in rows) or "the inbox is empty")
+        return EXIT_OK
+    if command == "reject":
+        names = list(args.names)
+        if args.from_file:
+            names += rejected.read_names(args.from_file)
+        if not names:
+            raise addentry.UsageError("reject needs at least one name or --from-file")
+        result = rejected.reject(root, names, args.reason, args.dry_run)
+        verb = "would reject" if args.dry_run else "rejected"
+        lines = [f"{verb} {len(result['rejected'])}: " + ", ".join(result["rejected"])] if result["rejected"] else [f"{verb} nothing"]
+        lines += [f"unknown, skipped: {name}" for name in result["unknown"]]
+        emit(args, result, "\n".join(lines))
         return EXIT_OK
     if command == "add":
         result = addentry.add(root, args.slug, args.genre, args.licence, args.permission_date, args.author, args.base, args.image_id, args.title)

@@ -387,3 +387,8 @@ def parse_zastavok_listing(html, page_url):
     if not next_page and numbered:
         next_page = min(numbered)[1]
     return pages, next_page
+
+
+def zastavok_slug(url):
+    number = (re.findall(r"/(\d{3,})(?:-|\.|/|$)", urllib.parse.urlparse(url).path) or ["0"])[-1]
+    return f"zastavok-{number}"

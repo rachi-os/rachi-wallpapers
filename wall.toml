@@ -14,3 +14,14 @@ max_downloads = 200
 "pinterest.com" = 3.0
 "i.pinimg.com" = 3.0
 "api.github.com" = 1.0   # `wall publish`: gh calls and uploads
+
+# Content filter for `wall pull`/`search`/`crawl`/`fetch`: an image whose source tags contain one of these words
+# (case-insensitive substring, e.g. "graves" also matches "engraves") is skipped before its image is downloaded.
+# Wallhaven's tags come from the detail request, so the image itself is never fetched. Empty list = no filter.
+# The word list below is also the built-in default.
+[filter]
+exclude_tags = [
+  "video game", "grand theft auto", "movie", "film still", "tv series", "star wars", "doctor who",
+  "mass effect", "resident evil", "life is strange", "how to train your dragon",
+  "tombstone", "gravestone", "graveyard", "graves", "cemetery", "skull", "creepy", "horror", "celebrity", "actress",
+]
