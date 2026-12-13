@@ -71,9 +71,10 @@ class StoreConfigTests(StoreBase):
         with self.assertRaises(UsageError):
             stores.load_stores(self.root)
 
-    def test_repo_wall_toml_defines_both_stores(self):
-        names = [item.name for item in stores.load_stores(support.ROOT)]
-        self.assertEqual(names, ["public", "private"])
+    def test_repo_wall_toml_names_only_this_repository(self):
+        blocks = stores.read_blocks(support.ROOT / "wall.toml")
+        self.assertEqual([block["name"] for block in blocks], ["public"])
+        self.assertEqual(blocks[0]["repo"], stores.BUILT_IN.repo)
 
 
 class OwnerExceptionTests(StoreBase):
