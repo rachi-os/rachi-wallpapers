@@ -8,7 +8,10 @@
 # genre = "landscape"             # one of the genres in CONTRIBUTING.md
 # title = "…"
 # scene = "scenes/landscape-007.toml"   # the parameters the generator renders it from
-# licence = "CC0-1.0"             # our own works; another licence only for an approved outside work
+# licence = "CC0-1.0"             # our own works; for an outside work its licence (CC-BY-4.0 …) or "permission"
+# author = "…"                    # outside works only, with source = "<the author's page>"
+# permission_date = "YYYY-MM-DD"  # when licence = "permission"; the answer itself is kept privately
+# base = true                     # downloaded at install or first start, not only when chosen
 # sha256 = "…"                    # of the rendered original; CI renders it again and compares
 # width = 7680
 # height = 4320

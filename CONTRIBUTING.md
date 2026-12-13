@@ -21,8 +21,20 @@ directly.
 | Quality | sharp at 100 %, smooth gradients | banding, visible noise that is not part of the design |
 | Content | abstract, minimal, landscapes, sci-fi, synthwave, atmospheric scenes | text, logos, watermarks, brands, people's likenesses |
 
-A work by someone else joins a set only with CC0, the Public Domain Mark, CC BY or the author's written
-permission, and only after an issue discusses it.
+## Adding a work by someone else
+
+A link from Pinterest or a wallpaper site is not a right to the image: a pin is usually someone else's work
+posted again. `./wall add <link>` goes to the author first.
+
+1. It finds the original through the pin's own link, or by searching for the image. That is the
+   author's page: ArtStation, Behance, DeviantArt, a photographer's site.
+2. If the author's page gives an open licence (CC0, the Public Domain Mark, CC BY, or an explicit "free to
+   share with credit"), the image is added with the author's credit.
+3. If not, `wall` drafts a short letter asking the author to allow the work in the RachiOS wallpaper sets,
+   credited and linked. The answer is kept privately, outside this repository; the entry records
+   `licence = "permission"`, the author and the date.
+4. Without a licence or a permission the image does not join a set. An author who takes the permission
+   back gets the image withdrawn.
 
 ## Genres
 
