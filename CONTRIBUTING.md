@@ -9,8 +9,10 @@ directly.
 2. Render it: `./wall render <scene>`. Look at the original at 100 % and at the previews.
 3. Run `./wall add <scene> --genre <genre>`. It writes the entry to `sources.toml`; do not write entries
    by hand.
-4. Open a pull request. CI renders the scene again, checks that the result matches, and posts a contact
-   sheet of the change. Look at it before asking for a review.
+4. Run `./wall verify --licences` and open a pull request. CI runs the unit tests, the same licence check
+   and `./wall verify --releases` (the release assets' sha256 against `sources.toml`; it never uploads, the
+   maintainer does with `./wall publish`). Rendering the scene again and a contact sheet of the change
+   are planned with the generator.
 
 ## The rules
 

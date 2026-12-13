@@ -1,0 +1,41 @@
+# Checks of a pull request and of main. Read-only: nothing here uploads to a release or writes to the repository.
+# Images are never downloaded here: the releases are compared by the assets' digest (ADR-0061).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: unit tests
+    runs-on: ubuntu-latest
+    # The tests make images with ImageMagick 7 (`magick`); the Ubuntu image has version 6.
+    container: archlinux/archlinux:base-devel
+    steps:
+      - name: Toolchain
+        run: pacman -Syu --noconfirm --needed git python imagemagick
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: python3 -m unittest
+
+  sources:
+    name: licences and releases
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Licences
+        run: ./wall verify --licences
+      - name: Release assets match sources.toml
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./wall verify --releases

@@ -1,0 +1,26 @@
+# Weekly: download a random sample of images from their original sources and compare sha256 with sources.toml.
+# Read-only; a failed run means a source changed or vanished and the maintainer should look (ADR-0061).
+name: weekly
+
+on:
+  schedule:
+    # Mondays, 05:17 UTC
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    name: sample of original sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and compare 5 random images
+        run: ./wall verify --sample 5

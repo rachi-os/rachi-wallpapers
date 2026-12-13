@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, addentry, crawl, library, net, publish, pull, rejected, review, sets, store
+from . import __version__, addentry, crawl, library, net, publish, pull, rejected, review, sets, store, verify
 from .errors import EXIT_NETWORK, EXIT_NOT_FOUND, EXIT_OK, EXIT_USAGE, WallError
 from .fetch import Fetcher, Query, check_size
 
@@ -96,6 +96,11 @@ def build_parser():
     rename.add_argument("new_name")
     publish_parser = sub.add_parser("publish", parents=[common], help="upload the sources.toml objects to the objects-<hex> releases (write access)")
     publish_parser.add_argument("--dry-run", action="store_true", help="print the plan, upload nothing")
+    verify_parser = sub.add_parser("verify", parents=[common, network], help="read-only checks for CI: --licences, --releases, --sample N (exit 0 ok, 1 mismatch or forbidden, 2 bad input, 4 source unreachable)")
+    verify_parser.add_argument("--licences", action="store_true", help="every entry has an allowed licence and its credit")
+    verify_parser.add_argument("--releases", action="store_true", help="sources.toml sha256 against the release assets' digest (no download)")
+    verify_parser.add_argument("--sample", type=int, metavar="N", help="download N random entries from their source and compare sha256")
+    verify_parser.add_argument("--seed", type=int, help="seed of the random sample")
     sub.add_parser("migrate-store", parents=[common], help="move image files of old inbox folders into local/objects")
     return parser
 
@@ -261,6 +266,15 @@ def run(args, root=ROOT, log=lambda text: print(text, file=sys.stderr)):
         summary = publish.publish(root, dry_run=args.dry_run)
         emit(args, summary, publish.format_summary(summary))
         return EXIT_OK
+    if command == "verify":
+        hasher = None
+        if args.sample:
+            fetcher = make_fetcher(args, root)
+            hasher = lambda source: verify.download_sha256(fetcher, source)  # noqa: E731
+        publisher = publish.Publisher(throttle=net.Throttle(net.load_config(root), slow=args.slow)) if args.releases else None
+        report = verify.run(root, args.licences, args.releases, args.sample, args.seed, publisher, hasher)
+        emit(args, report, verify.format_report(report))
+        return verify.exit_code(report)
     if command == "migrate-store":
         result = sets.migrate_store(root)
         emit(args, result, f"migrated {result['migrated']} entries into local/objects, named {result['named']}")

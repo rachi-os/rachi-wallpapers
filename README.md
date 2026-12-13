@@ -8,8 +8,8 @@ least 3840×2160 and comes with a colour summary, depth layers and a default loo
 tweaks. The git history holds no image at all. It holds the scene descriptions and the list; the files live
 in GitHub releases, addressed by their content.
 
-> **Status:** the repository is being set up. The generator, the `wall` tool and the CI described below are
-> not written yet. Until they are, this README describes the design they are built to.
+> **Status:** the repository is being set up. The `wall` tool and the CI exist; the generator described below is
+> not written yet. Until it is, this README describes the design it is built to.
 
 ## How it works
 
@@ -76,12 +76,13 @@ Rules for every image:
 ./wall render <scene> [--theme <name>]       # renders a scene: original, previews, layers, palette
 ./wall add <scene> --genre minimal          # adds a rendered scene to sources.toml
 ./wall withdraw <id> --reason "…"            # an author's request or a licence mistake
+./wall verify --licences --releases           # the checks CI runs; read-only
 ./wall prune --dry-run                       # run by the maintainer only, never by CI
 ```
 
-- **Add or remove** an image in a pull request. CI renders each new scene again, checks that the sha256
-  matches, the licence, the size and that it is not a duplicate (exact or perceptual). It then posts a
-  contact sheet of what was added and removed, with palettes and licences. See
+- **Add or remove** an image in a pull request. CI checks the licence of every entry and that its sha256
+  matches the uploaded object (see CI below); rendering scenes again and a contact sheet of the change are
+  planned with the generator. See
   [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Removed** images leave the next set; their objects stay, so older sets and machines that already use
   them keep working.
@@ -134,9 +135,13 @@ throttled like every other request.
 - **Who:** someone with write access to the repository, and only on the maintainer's word.
 - **Why:** after downloading on your own machine the objects are uploaded once from there, so CI does not
   download them again.
-- **CI** (planned, not in the repository yet) is to check the release assets' `digest` values against the sha256 in `sources.toml` instead of
-  downloading the files, and downloads from the original source only what a release lacks.
-- **Weekly,** CI is also to download a random sample of images from their original source and compare sha256.
+- **CI** (`.github/workflows/ci.yml`, on every pull request and push to `main`, read-only) runs the unit tests,
+  `./wall verify --licences` (only CC0, PDM, CC BY with the author, or a permission with author and date)
+  and `./wall verify --releases`, which compares each `sources.toml` sha256 with the GitHub `digest` of the
+  asset in its `objects-<hex>` release instead of downloading the files. A differing digest fails the run; an
+  asset not uploaded yet is only listed. CI never uploads.
+- **Weekly** (`.github/workflows/weekly.yml`, also by hand) downloads 5 random images from their original source
+  and compares sha256 (`./wall verify --sample 5`, optionally `--seed`).
 
 ### Local review
 
