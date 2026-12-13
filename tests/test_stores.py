@@ -46,6 +46,16 @@ class StoreConfigTests(StoreBase):
         private = stores.get_store(self.root, "private")
         self.assertEqual((private.visibility, private.open_policy, private.sources), ("private", False, "local/sources-private.toml"))
 
+    def test_local_stores_add_to_the_shared_ones_and_stay_out_of_wall_toml(self):
+        self.configure(PUBLIC)
+        (self.root / "local").mkdir(exist_ok=True)
+        (self.root / "local" / "stores.toml").write_text(PRIVATE, encoding="utf-8")
+        self.assertEqual([item.name for item in stores.load_stores(self.root)], ["public", "private"])
+        self.assertNotIn("private", (self.root / "wall.toml").read_text(encoding="utf-8"))
+        (self.root / "local" / "stores.toml").write_text(PUBLIC, encoding="utf-8")
+        with self.assertRaises(UsageError):
+            stores.load_stores(self.root)
+
     def test_unknown_duplicate_and_bad_stores_are_usage_errors(self):
         self.configure(PUBLIC, PRIVATE)
         with self.assertRaises(UsageError):

@@ -2,7 +2,7 @@
 
 A store is a GitHub repository whose releases hold the objects, plus the sources file listing its images.
 `licences = "open"` is the ADR policy (open licences, permission, dated owner exceptions);
-`licences = "any"` also lets an unknown licence in, for private stores. No [[store]] block means one built-in "public" store.
+`licences = "any"` also lets an unknown licence in, for private stores. No [[store]] block means one built-in "public" store.\nStores of one maintainer only (private copies, other repositories) go to the git-ignored local/stores.toml.
 """
 
 import tomllib
@@ -46,16 +46,22 @@ def parse_store(block):
     return store
 
 
+LOCAL_STORES = Path("local") / "stores.toml"
+
+
+def read_blocks(path):
+    return tomllib.loads(path.read_text(encoding="utf-8")).get("store", []) if path.is_file() else []
+
+
 def load_stores(root):
-    path = Path(root) / "wall.toml"
-    blocks = tomllib.loads(path.read_text(encoding="utf-8")).get("store", []) if path.is_file() else []
-    if not blocks:
-        return [BUILT_IN]
-    found = [parse_store(block) for block in blocks]
+    """The stores of wall.toml (or the built-in public one), then those of the git-ignored local/stores.toml."""
+    shared = [parse_store(block) for block in read_blocks(Path(root) / "wall.toml")] or [BUILT_IN]
+    local = [parse_store(block) for block in read_blocks(Path(root) / LOCAL_STORES)]
+    found = shared + local
     names = [item.name for item in found]
     duplicate = next((name for name in names if names.count(name) > 1), None)
     if duplicate:
-        raise UsageError(f"store {duplicate} is defined twice in wall.toml")
+        raise UsageError(f"store {duplicate} is defined twice (wall.toml, {LOCAL_STORES})")
     return found
 
 

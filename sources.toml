@@ -17,3 +17,523 @@
 # height = 4320
 #
 # Optional: superseded_by = "<sha256>", withdrawn = { reason = "…", date = "YYYY-MM-DD" }
+
+[[image]]
+id = "abstract-001"
+genre = "abstract"
+title = "Wallhaven 47wxvv"
+licence = "unknown"
+author = "deleted"
+source = "https://wallhaven.cc/w/47wxvv"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "0920136082c404797c2b0cbb2a683ec59e55b7e37d22bb7bde8e61a257f902b3"
+width = 4367
+height = 2793
+
+[[image]]
+id = "anime-scenery-001"
+genre = "anime-scenery"
+title = "Wallhaven 57gmq7"
+licence = "unknown"
+author = "OneCivilization"
+source = "https://www.pixiv.net/artworks/88563125"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "2d2007f4ffd81336a55a5cd0fb4ddca70536340b35faa7538745b2b8b44aaa73"
+width = 4800
+height = 2700
+
+[[image]]
+id = "anime-characters-001"
+genre = "anime-characters"
+title = "Wallhaven 1jg6q1"
+licence = "unknown"
+author = "CrisEVA01"
+source = "https://wallhaven.cc/w/1jg6q1"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "353b0bea1dd31e9642724d71f1d8413ee34c7028833e16c284e6908c45e8c315"
+width = 3840
+height = 2160
+
+[[image]]
+id = "lofi-001"
+genre = "lofi"
+title = "Wallhaven 6k1kj6"
+licence = "unknown"
+author = "Amat0r"
+source = "https://wallhaven.cc/w/6k1kj6"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "ae5e6586722de42fb37ba84127c4c098dd24bf96c4740c61e5d3eca773e7b0db"
+width = 4000
+height = 2497
+
+[[image]]
+id = "architecture-001"
+genre = "architecture"
+title = "Wallhaven nz2zdy"
+licence = "unknown"
+author = "silentsub"
+source = "https://wallhaven.cc/w/nz2zdy"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "8abeea0c87fa9c7b9d4b7e0d0555c0b2396a30e8cdaddbae53a813af5913408a"
+width = 3872
+height = 2592
+
+[[image]]
+id = "autumn-001"
+genre = "autumn"
+title = "Wallhaven mlrjl8"
+licence = "unknown"
+author = "Pc7"
+source = "https://unsplash.com/photos/mountain-valley-with-river-and-road-at-sunset-MXBfu8NRiM4"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "d46bb3398d76235e7d8467cf72cfec3b1508441f99d839b97d4ccee529183447"
+width = 5120
+height = 2880
+
+[[image]]
+id = "cyberpunk-001"
+genre = "cyberpunk"
+title = "Wallhaven wqewq6"
+licence = "unknown"
+author = "404011xz"
+source = "https://www.artstation.com/artwork/ZGEgeR"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "b6f9eeaa97954c55dcb3698615dbde2f99dd503c05eb41044d7505d57cf6af7e"
+width = 3840
+height = 2160
+
+[[image]]
+id = "dark-moody-001"
+genre = "dark-moody"
+title = "Wallhaven po5yxe"
+licence = "unknown"
+author = "keyag87"
+source = "https://wallhaven.cc/w/po5yxe"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "49e6621e4b9f49d1232972b4e844d2f7eb0b81284e15d845a4616cfc91e1b59f"
+width = 3840
+height = 2160
+
+[[image]]
+id = "digital-painting-001"
+genre = "digital-painting"
+title = "Wallhaven x8r363"
+licence = "unknown"
+author = "Xebelion"
+source = "https://wallhaven.cc/w/x8r363"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "024e710adefa8501109d675f82420fad8100343a4672524f4edfb66ea3c4aead"
+width = 3840
+height = 2160
+
+[[image]]
+id = "fantasy-001"
+genre = "fantasy"
+title = "Wallhaven 213mrg"
+licence = "unknown"
+author = "khyden"
+source = "https://www.nga.gov/artworks/41673-river-landscape"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "076cc925d468f6dbd5210c620854617b6f12b9c1f716372850175856909e93d0"
+width = 4096
+height = 2408
+
+[[image]]
+id = "geometric-3d-001"
+genre = "geometric-3d"
+title = "Wallhaven dgeokj"
+licence = "unknown"
+author = "Zloigadik"
+source = "zloizloizloi.tumblr.com"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "892a8e4b403898e03b035c8e613a277bdb362e8ed2180b34808e9cfd399539a9"
+width = 3840
+height = 2160
+
+[[image]]
+id = "landscape-001"
+genre = "landscape"
+title = "Wallhaven m9ld1y"
+licence = "unknown"
+author = "deleted"
+source = "https://wallhaven.cc/w/m9ld1y"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "e3c79966f7fe9752a51fc71b0c2c1216f7fba7f5a9c168aaae25c9d462a66aae"
+width = 3840
+height = 2160
+
+[[image]]
+id = "macro-001"
+genre = "macro"
+title = "Wallhaven 3zyzx9"
+licence = "unknown"
+author = "Stewbeef"
+source = "https://wallhaven.cc/w/3zyzx9"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "61298ca62acab3ae40bff4a8021341981f77b8260081a608a1e019eb944cf91b"
+width = 4000
+height = 2250
+
+[[image]]
+id = "minimal-001"
+genre = "minimal"
+title = "Wallhaven j315yy"
+licence = "unknown"
+author = "SaberAkiyama"
+source = "https://wallhaven.cc/w/j315yy"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "4bca5977a7a59bf2e1d8a24676aaf6decfd6a0c9e43b6a96e80803849a9f80cd"
+width = 3840
+height = 2160
+
+[[image]]
+id = "night-city-001"
+genre = "night-city"
+title = "Wallhaven rqwpmj"
+licence = "unknown"
+author = "GNUmetal"
+source = "https://wallhaven.cc/w/rqwpmj"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "53a6fe570737c209d62255984f05775ace880caf07a9518c3d666ca42bd6cc47"
+width = 3840
+height = 2160
+
+[[image]]
+id = "night-001"
+genre = "night"
+title = "Wallhaven w85r9q"
+licence = "unknown"
+author = "kejsirajbek"
+source = "https://wallhaven.cc/w/w85r9q"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "2be8993b1aab59e14423f12806e1f9504e68ae6e4ad58dad7a237cdd1ab0f767"
+width = 4018
+height = 2389
+
+[[image]]
+id = "ocean-001"
+genre = "ocean"
+title = "Wallhaven g7dx73"
+licence = "unknown"
+author = "kejsirajbek"
+source = "https://wallhaven.cc/w/g7dx73"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "2262053151daee5d9d63881ca882b39392a5e0cc93576befc9d61202eb0a9048"
+width = 10000
+height = 5627
+
+[[image]]
+id = "rain-fog-001"
+genre = "rain-fog"
+title = "Wallhaven 39er53"
+licence = "unknown"
+author = "Jakkeriy"
+source = "https://unsplash.com/photos/u1lBUAh5Wrw"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "5bba49cef6b89b175b5d49d51296bc99133c9d4eb9f7b66df19169a160ede5c9"
+width = 8000
+height = 4988
+
+[[image]]
+id = "space-001"
+genre = "space"
+title = "Wallhaven 6l7yqq"
+licence = "unknown"
+author = "Lowping"
+source = "https://wallhaven.cc/w/6l7yqq"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "e43086ee761bcd8876976cbecdce381659a312a2f83533666923c28c1ed6f5e3"
+width = 3840
+height = 2160
+
+[[image]]
+id = "sunset-sky-001"
+genre = "sunset-sky"
+title = "Wallhaven vmqeg3"
+licence = "unknown"
+author = "omiit"
+source = "https://wallhaven.cc/w/vmqeg3"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "9faff1c957c05c2a70d600d26295031e3477eb41590f4478eeba469fa0be1325"
+width = 4465
+height = 2967
+
+[[image]]
+id = "winter-001"
+genre = "winter"
+title = "Wallhaven dpmpvo"
+licence = "unknown"
+author = "Stewbeef"
+source = "https://wallhaven.cc/w/dpmpvo"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "f21479151f76f6db61c6653448855006fb23945cfdf80c4eb9512fe813af39cb"
+width = 5209
+height = 2931
+
+[[image]]
+id = "abstract-002"
+genre = "abstract"
+title = "Wallhaven 6l5emq"
+licence = "unknown"
+author = "Gatin"
+source = "https://wallhaven.cc/w/6l5emq"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "488284ce452edb1b851fd286f57101cf359b34bb271077346ac71a83423b7d45"
+width = 4910
+height = 3062
+
+[[image]]
+id = "anime-scenery-002"
+genre = "anime-scenery"
+title = "Wallhaven w5wzk7"
+licence = "unknown"
+author = "Artix"
+source = "https://www.pixiv.net/en/users/81314627"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "d641deb126acef2cc67686c17c3a8f85e2c95747688624c77f2091e59b03dcb9"
+width = 10010
+height = 4725
+
+[[image]]
+id = "lofi-002"
+genre = "lofi"
+title = "Wallhaven 72g333"
+licence = "unknown"
+author = "Mirtilla"
+source = "https://www.pixiv.net/en/artworks/85262746"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "ad5788429d5bb76fc0d71159d2c4491962b4ed4bf429892570793f08f5ec1bbe"
+width = 4267
+height = 2259
+
+[[image]]
+id = "architecture-002"
+genre = "architecture"
+title = "Wallhaven 6lqx5w"
+licence = "unknown"
+author = "kejsirajbek"
+source = "https://wallhaven.cc/w/6lqx5w"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "4ef9baa38e14bf0cd82f9595923be538946735d0d697c33a02548f65a328004b"
+width = 5120
+height = 2880
+
+[[image]]
+id = "autumn-002"
+genre = "autumn"
+title = "Wallhaven 1373qg"
+licence = "unknown"
+author = "Ivlas"
+source = "https://www.instagram.com/p/Bp_M1c-gUNq/"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "43f227c6d24a82d1ccf6474ffa4730ea861a9385aac9b83dcbc805cb9bb3a935"
+width = 3840
+height = 2160
+
+[[image]]
+id = "cyberpunk-002"
+genre = "cyberpunk"
+title = "Wallhaven exep38"
+licence = "unknown"
+author = "thugzgangstaz"
+source = "https://wallhaven.cc/w/exep38"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "f3234d81d6a0a92bd98020111b4189ae8ed81a1e9fdf08c3b49078023e9a03bd"
+width = 4000
+height = 2500
+
+[[image]]
+id = "dark-moody-002"
+genre = "dark-moody"
+title = "Wallhaven w5wrl7"
+licence = "unknown"
+author = "jrmnt"
+source = "https://www.pixiv.net/en/users/55362303"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "1b95bd7ebca444321b544c8ae1fc20d69f596160571d6cbb8af86428ff7e1720"
+width = 3840
+height = 2160
+
+[[image]]
+id = "digital-painting-002"
+genre = "digital-painting"
+title = "Wallhaven 4y2z6x"
+licence = "unknown"
+author = "mattilius258"
+source = "https://wallhaven.cc/w/4y2z6x"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "1c31beab4818be614d5b2fec6546006a5f7a84040897f2102e27b066f49ce499"
+width = 3840
+height = 2160
+
+[[image]]
+id = "fantasy-002"
+genre = "fantasy"
+title = "Wallhaven 7jmvoe"
+licence = "unknown"
+author = "muwat"
+source = "https://x.com/Antin_Illust/status/2129657421656125657"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "bec50d2c742643fafc92eda3fe825ec23f4d12b0625a57e834923361b5e5406c"
+width = 3900
+height = 2400
+
+[[image]]
+id = "geometric-3d-002"
+genre = "geometric-3d"
+title = "Wallhaven 8xq9vj"
+licence = "unknown"
+author = "AntiStar"
+source = "https://wallhaven.cc/w/8xq9vj"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "613af73a5c86fba1435db7c377c444568ed8bcc7150d6301dbb7c147f72a3a6a"
+width = 3840
+height = 2160
+
+[[image]]
+id = "landscape-002"
+genre = "landscape"
+title = "Wallhaven k8ry81"
+licence = "unknown"
+author = "Lmnnn"
+source = "https://wallhaven.cc/w/k8ry81"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "6a356587dce13214c663900afff3f90a75332f5e701b7fadfc672fb81b16899f"
+width = 3840
+height = 2160
+
+[[image]]
+id = "macro-002"
+genre = "macro"
+title = "Wallhaven w5wme7"
+licence = "unknown"
+author = "Pc7"
+source = "https://unsplash.com/photos/green-and-white-leaf-plant-G_lkmZno14c"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "a0b8be366a8e3868586b73997d4bce0272a526ef6fa8248f5b081fb77320d02f"
+width = 8256
+height = 4666
+
+[[image]]
+id = "minimal-002"
+genre = "minimal"
+title = "Wallhaven 3qggkv"
+licence = "unknown"
+author = "alfesia"
+source = "https://github.com/PapirusDevelopmentTeam/materia-kde/blob/master/wallpapers/Materia-Dark/contents/screenshot.png"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "0c03affee7d56d066b79c696b120765ad07a7b45d80bedf313c44ab777f71122"
+width = 3840
+height = 2160
+
+[[image]]
+id = "night-city-002"
+genre = "night-city"
+title = "Wallhaven ogw68m"
+licence = "unknown"
+author = "Jogai"
+source = "https://wallhaven.cc/w/ogw68m"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "d7fde0d814966b992d3dcaef3e28cdc90052abbe6e037961e8dda6e33abd89f1"
+width = 3840
+height = 2160
+
+[[image]]
+id = "night-002"
+genre = "night"
+title = "Wallhaven 6q911q"
+licence = "unknown"
+author = "arg81"
+source = "https://wallhaven.cc/w/6q911q"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "36e18c6b3fccd4d157870e3692d8c386fe6fe4428fe998930d1b73e17790067f"
+width = 3840
+height = 2160
+
+[[image]]
+id = "ocean-002"
+genre = "ocean"
+title = "Wallhaven r7zv2j"
+licence = "unknown"
+author = "arg81"
+source = "https://wallhaven.cc/w/r7zv2j"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "6085a682211012a79a4526031ffb34e7e19f31498d0f8d81c91916798e052ae7"
+width = 3840
+height = 2160
+
+[[image]]
+id = "rain-fog-002"
+genre = "rain-fog"
+title = "Wallhaven 13j2ev"
+licence = "unknown"
+author = "barkeeper324"
+source = "https://wallhaven.cc/w/13j2ev"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "8bad248011efdc9ed12c80d8321f05e2fe0c2822592090919142e1970dd37378"
+width = 6250
+height = 2642
+
+[[image]]
+id = "space-002"
+genre = "space"
+title = "Wallhaven e73ovk"
+licence = "unknown"
+author = "AntiStar"
+source = "https://wallhaven.cc/w/e73ovk"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "6835fe0af7d2f509eca214fcdd2b9db87cd0d3d252302730817d5c2b20d50dc0"
+width = 5120
+height = 2880
+
+[[image]]
+id = "abstract-003"
+genre = "abstract"
+title = "Wallhaven rr5r81"
+licence = "unknown"
+author = "dasangrypanda"
+source = "https://wallhaven.cc/w/rr5r81"
+exception = "owner"
+exception_date = "2026-12-13"
+sha256 = "8673a42228f82ff7375c70159a9b94f27b6411396ab10f7860faa67fa2c813de"
+width = 3840
+height = 2160

@@ -127,9 +127,10 @@ store is a new block and nothing else. `add`, `publish`, `verify` and `set build
 `public`).
 
 - `public`: this repository, `sources.toml`, `licences = "open"`: the licences in CONTRIBUTING.md.
-- `private`: a separate private repository for the maintainer's own use, `licences = "any"`. Its list is
-  `local/sources-private.toml`, kept in the git-ignored `local/` folder (it holds only ids, genres, source links
-  and hashes, never an image).
+
+Stores of one maintainer only — a copy of this repository, a private one — are `[[store]]` blocks in
+`local/stores.toml`, which git ignores; their sources files belong there too. `licences = "any"` (an unknown
+licence allowed) is accepted only for a store with `visibility = "private"`.
 
 An **owner exception** is an image of unknown licence that the maintainer puts in the public store anyway:
 `licence = "unknown"`, `exception = "owner"` and `exception_date`, added with `./wall add … --owner-exception DATE`.
@@ -137,7 +138,7 @@ Each one is listed with its source and author, so the author can ask for removal
 --licences` counts them separately and still refuses an unknown licence without the exception.
 
 ```sh
-./wall add --all-inbox --store private --licence unknown                       # every inbox entry no store has yet
+./wall add --all-inbox --store NAME --licence unknown                          # a private store of local/stores.toml: every new inbox entry
 ./wall add --all-inbox --pick 40 --spread genres --owner-exception 2026-12-13 --dry-run   # round robin over genres; prints names
 ```
 
