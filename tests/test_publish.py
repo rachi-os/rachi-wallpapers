@@ -7,7 +7,7 @@ import support
 from wall import net, publish, store
 from wall.errors import NotFoundError
 
-REPO = "repos/Reckeck/rachi-wallpapers"
+REPO = "repos/rachi-os/rachi-wallpapers"
 
 
 class FakeGh:

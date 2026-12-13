@@ -29,7 +29,7 @@ class Store:
         return self.licences == "open"
 
 
-BUILT_IN = Store(DEFAULT_NAME, "Reckeck/rachi-wallpapers", "sources.toml")
+BUILT_IN = Store(DEFAULT_NAME, "rachi-os/rachi-wallpapers", "sources.toml")
 
 
 def parse_store(block):

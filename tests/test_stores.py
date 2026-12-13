@@ -38,7 +38,7 @@ class StoreBase(unittest.TestCase):
 class StoreConfigTests(StoreBase):
     def test_default_is_the_built_in_public_store(self):
         chosen = stores.get_store(self.root)
-        self.assertEqual((chosen.name, chosen.repo, chosen.sources, chosen.open_policy), ("public", "Reckeck/rachi-wallpapers", "sources.toml", True))
+        self.assertEqual((chosen.name, chosen.repo, chosen.sources, chosen.open_policy), ("public", "rachi-os/rachi-wallpapers", "sources.toml", True))
 
     def test_blocks_are_read_and_default_is_public(self):
         self.configure(PUBLIC, PRIVATE)

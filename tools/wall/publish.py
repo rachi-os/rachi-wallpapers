@@ -17,7 +17,7 @@ from pathlib import Path
 from . import net, store
 from .errors import NetworkError, NotFoundError, WallError
 
-REPO = "Reckeck/rachi-wallpapers"
+REPO = "rachi-os/rachi-wallpapers"
 API_HOST = "api.github.com"
 RELEASE_NOTES = "content-addressed wallpaper objects"
 UPLOAD_PAUSE_SECONDS = 1.0

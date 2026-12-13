@@ -20,7 +20,7 @@ from pathlib import Path
 
 from .errors import NetworkError, NotFoundError, QuotaError
 
-USER_AGENT = "rachi-wallpapers/0.1 (+https://github.com/Reckeck/rachi-wallpapers)"
+USER_AGENT = "rachi-wallpapers/0.1 (+https://github.com/rachi-os/rachi-wallpapers)"
 MAX_BYTES = 60 * 1024 * 1024
 TIMEOUT = 30
 

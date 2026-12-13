@@ -44,7 +44,7 @@ exclude_name_words = [
 # More stores (your own copies, private ones) go to local/stores.toml, which git ignores.
 [[store]]
 name = "public"
-repo = "Reckeck/rachi-wallpapers"
+repo = "rachi-os/rachi-wallpapers"
 sources = "sources.toml"
 visibility = "public"
 licences = "open"
