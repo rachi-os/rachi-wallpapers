@@ -36,6 +36,7 @@ DEFAULT_CONFIG = {
         "zastavok.net": 3.0,
         "pinterest.com": 3.0,
         "i.pinimg.com": 3.0,
+        "api.github.com": 1.0,
     },
 }
 BACKOFF_SECONDS = (10, 30, 90)

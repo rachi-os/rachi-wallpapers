@@ -112,9 +112,30 @@ whose scene still renders, and only when the maintainer runs it.
 ./wall add <inbox-slug> --genre <g> (--licence <SPDX|Pexels-License> | --permission-date YYYY-MM-DD) [--author …] [--base]
 ./wall set build <name>                     # local/sets/<name>.json: ids and sha256s from sources.toml, copies nothing
 ./wall gc [--dry-run]                       # objects no inbox entry and no set refers to
+./wall publish [--dry-run]                  # upload the sources.toml objects to the releases (see Publishing)
 ```
 
 Every command takes `--json`. Exit codes: 0 ok, 2 usage, 3 not found or unsupported, 4 network.
+
+### Publishing
+
+```sh
+./wall publish --dry-run     # the plan: which files go to which release, which are skipped
+./wall publish               # uploads; needs `gh` logged in with write access to this repository
+```
+
+`publish` uploads only images listed in `sources.toml` (so each has a licence or the author's permission):
+the original and its `screen.webp`, as `<sha256>.<ext>` and `<sha256>.screen.webp`, to the release
+`objects-<first hex digit>` (created when missing). It checks the local sha256 first, skips assets already
+in the release, and stops, never overwriting, when an existing asset's GitHub `digest` differs. Uploads are
+throttled like every other request.
+
+- **Who:** someone with write access to the repository, and only on the maintainer's word.
+- **Why:** after downloading on your own machine the objects are uploaded once from there, so CI does not
+  download them again.
+- **CI** (planned, not in the repository yet) is to check the release assets' `digest` values against the sha256 in `sources.toml` instead of
+  downloading the files, and downloads from the original source only what a release lacks.
+- **Weekly,** CI is also to download a random sample of images from their original source and compare sha256.
 
 ### Local review
 

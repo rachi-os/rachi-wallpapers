@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, addentry, crawl, library, net, pull, review, sets, store
+from . import __version__, addentry, crawl, library, net, publish, pull, review, sets, store
 from .errors import EXIT_NETWORK, EXIT_NOT_FOUND, EXIT_OK, EXIT_USAGE, WallError
 from .fetch import Fetcher, Query, check_size
 
@@ -88,6 +88,8 @@ def build_parser():
     rename = sub.add_parser("rename", parents=[common], help="give an entry another readable name")
     rename.add_argument("name")
     rename.add_argument("new_name")
+    publish_parser = sub.add_parser("publish", parents=[common], help="upload the sources.toml objects to the objects-<hex> releases (write access)")
+    publish_parser.add_argument("--dry-run", action="store_true", help="print the plan, upload nothing")
     sub.add_parser("migrate-store", parents=[common], help="move image files of old inbox folders into local/objects")
     return parser
 
@@ -230,6 +232,10 @@ def run(args, root=ROOT, log=lambda text: print(text, file=sys.stderr)):
     if command == "rename":
         result = sets.rename(root, args.name, args.new_name)
         emit(args, result, f"renamed {result['old']} to {result['new']}")
+        return EXIT_OK
+    if command == "publish":
+        summary = publish.publish(root, dry_run=args.dry_run)
+        emit(args, summary, publish.format_summary(summary))
         return EXIT_OK
     if command == "migrate-store":
         result = sets.migrate_store(root)
