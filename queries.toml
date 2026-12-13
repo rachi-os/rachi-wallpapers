@@ -4,6 +4,7 @@
 # [[query]]  genre, source (wallhaven | pexels), q, atleast, ratios, sorting (toplist | relevance | ...),
 #            limit (new images wanted), anime (Wallhaven anime category), general (default true),
 #            ai_art (Wallhaven: include AI-generated images, which its search hides by default).
+#            Note: Wallhaven's `toplist` covers only the last month; `favorites` reaches the whole archive.
 #            Wallhaven matches every word, so short queries return more. SFW only.
 # [[crawl]]  genre, url (a zastavok.net 4K category page), limit, atleast. Slow (3 s a request), robots.txt honoured.
 #            Other 4K category pages can be added the same way: https://zastavok.net/<category>/3840x2160/
@@ -799,7 +800,7 @@ genre = "landscape"
 source = "wallhaven"
 q = "AI art landscape"
 atleast = "3840x2160"
-sorting = "toplist"
+sorting = "favorites"
 limit = 25
 ai_art = true
 
@@ -808,7 +809,7 @@ genre = "abstract"
 source = "wallhaven"
 q = "AI art abstract"
 atleast = "3840x2160"
-sorting = "toplist"
+sorting = "favorites"
 limit = 25
 ai_art = true
 
@@ -817,7 +818,7 @@ genre = "space"
 source = "wallhaven"
 q = "AI art space"
 atleast = "3840x2160"
-sorting = "toplist"
+sorting = "favorites"
 limit = 25
 ai_art = true
 
@@ -826,7 +827,7 @@ genre = "fantasy"
 source = "wallhaven"
 q = "AI art fantasy landscape"
 atleast = "3840x2160"
-sorting = "toplist"
+sorting = "favorites"
 limit = 25
 ai_art = true
 
@@ -835,7 +836,7 @@ genre = "cyberpunk"
 source = "wallhaven"
 q = "AI art city night"
 atleast = "3840x2160"
-sorting = "toplist"
+sorting = "favorites"
 limit = 20
 ai_art = true
 
@@ -844,7 +845,7 @@ genre = "minimal"
 source = "wallhaven"
 q = "AI art minimalism"
 atleast = "3840x2160"
-sorting = "toplist"
+sorting = "favorites"
 limit = 20
 ai_art = true
 
@@ -853,7 +854,7 @@ genre = "night"
 source = "wallhaven"
 q = "AI art night"
 atleast = "3840x2160"
-sorting = "toplist"
+sorting = "favorites"
 limit = 20
 ai_art = true
 
@@ -862,7 +863,7 @@ genre = "geometric-3d"
 source = "wallhaven"
 q = "AI art 3D"
 atleast = "3840x2160"
-sorting = "toplist"
+sorting = "favorites"
 limit = 20
 ai_art = true
 
@@ -871,7 +872,7 @@ genre = "winter"
 source = "wallhaven"
 q = "AI art winter"
 atleast = "3840x2160"
-sorting = "toplist"
+sorting = "favorites"
 limit = 15
 ai_art = true
 
@@ -880,7 +881,7 @@ genre = "sunset-sky"
 source = "wallhaven"
 q = "AI art sunset"
 atleast = "3840x2160"
-sorting = "toplist"
+sorting = "favorites"
 limit = 15
 ai_art = true
 
@@ -889,7 +890,7 @@ genre = "ocean"
 source = "wallhaven"
 q = "AI art ocean"
 atleast = "3840x2160"
-sorting = "toplist"
+sorting = "favorites"
 limit = 15
 ai_art = true
 
@@ -898,6 +899,15 @@ genre = "architecture"
 source = "wallhaven"
 q = "AI art architecture"
 atleast = "3840x2160"
-sorting = "toplist"
+sorting = "favorites"
 limit = 15
+ai_art = true
+
+[[query]]
+genre = "digital-painting"
+source = "wallhaven"
+q = "AI art"
+atleast = "3840x2160"
+sorting = "favorites"
+limit = 60
 ai_art = true
