@@ -1,0 +1,19 @@
+# The list of every image in the wallpaper sets: the source of truth.
+# Entries are written by `./wall add`, not by hand. CI builds catalog.json from this file.
+#
+# One entry per image:
+#
+# [[image]]
+# id = "mountains-007"            # <genre>-<number>; stays the same when a better version replaces the file
+# genre = "mountains"             # one of the genres in CONTRIBUTING.md
+# title = "…"                     # as the source names it
+# author = "…"                    # required for CC BY
+# source = "https://…"            # the page of the image at its source
+# licence = "CC-BY-4.0"           # SPDX id: CC0-1.0, PDM, CC-BY-2.0 … CC-BY-4.0; "public-domain" for works PD by law
+# licence_url = "https://…"
+# original = "https://…"          # the direct link the original is fetched from
+# sha256 = "…"                    # of the original; CI checks it against a fresh download
+# width = 6000
+# height = 4000
+#
+# Optional: superseded_by = "<sha256>", withdrawn = { reason = "…", date = "YYYY-MM-DD" }

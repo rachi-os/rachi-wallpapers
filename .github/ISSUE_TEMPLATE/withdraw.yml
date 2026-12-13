@@ -1,0 +1,29 @@
+name: Withdraw or re-credit an image
+description: You are the author or rights holder, or a licence is wrong
+title: "withdraw: <id>"
+labels: [withdraw]
+body:
+  - type: input
+    id: image
+    attributes:
+      label: Image id or file name
+      placeholder: mountains-007
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: What should happen
+      options:
+        - Remove the image
+        - Credit it differently
+        - The licence is recorded wrongly
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: For a different credit, write it exactly as it should appear. Links that show the rights help.
+    validations:
+      required: true
