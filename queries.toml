@@ -1,0 +1,792 @@
+# Searches for `wall pull`: candidates are downloaded into the git-ignored local/ for review.
+# Nothing here is licensed for the set; see CONTRIBUTING.md before `wall add`.
+#
+# [[query]]  genre, source (wallhaven | pexels), q, atleast, ratios, sorting (toplist | relevance | ...),
+#            limit (new images wanted), anime (Wallhaven anime category), general (default true).
+#            Wallhaven matches every word, so short queries return more. SFW only.
+# [[crawl]]  genre, url (a zastavok.net 4K category page), limit, atleast. Slow (3 s a request), robots.txt honoured.
+#            Other 4K category pages can be added the same way: https://zastavok.net/<category>/3840x2160/
+#
+# The genres here are inbox folders (local/library/<genre>/); `wall add --genre` takes the repository's own genres.
+# `limit` is a ceiling: a query that has fewer 4K results yields fewer. Pexels runs only with PEXELS_API_KEY.
+
+# ---- landscape
+[[query]]
+genre = "landscape"
+source = "wallhaven"
+q = "mountains"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 20
+
+[[query]]
+genre = "landscape"
+source = "wallhaven"
+q = "lake"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 15
+
+[[query]]
+genre = "landscape"
+source = "wallhaven"
+q = "forest"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 15
+
+[[query]]
+genre = "landscape"
+source = "wallhaven"
+q = "beach"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 8
+
+[[query]]
+genre = "landscape"
+source = "wallhaven"
+q = "desert"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 8
+
+
+# ---- night-city
+[[query]]
+genre = "night-city"
+source = "wallhaven"
+q = "night city"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 20
+
+[[query]]
+genre = "night-city"
+source = "wallhaven"
+q = "city lights"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 20
+
+[[query]]
+genre = "night-city"
+source = "wallhaven"
+q = "neon"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 10
+
+
+# ---- cyberpunk
+[[query]]
+genre = "cyberpunk"
+source = "wallhaven"
+q = "cyberpunk"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 15
+
+[[query]]
+genre = "cyberpunk"
+source = "wallhaven"
+q = "futuristic"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 15
+
+[[query]]
+genre = "cyberpunk"
+source = "wallhaven"
+q = "robot"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 10
+
+[[query]]
+genre = "cyberpunk"
+source = "wallhaven"
+q = "sci-fi city"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 10
+
+
+# ---- space
+[[query]]
+genre = "space"
+source = "wallhaven"
+q = "space"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 25
+
+[[query]]
+genre = "space"
+source = "wallhaven"
+q = "planet"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 10
+
+[[query]]
+genre = "space"
+source = "wallhaven"
+q = "galaxy"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 8
+
+[[query]]
+genre = "space"
+source = "wallhaven"
+q = "science fiction"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 10
+
+
+# ---- fantasy
+[[query]]
+genre = "fantasy"
+source = "wallhaven"
+q = "fantasy art"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 25
+
+[[query]]
+genre = "fantasy"
+source = "wallhaven"
+q = "fantasy landscape"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 15
+
+[[query]]
+genre = "fantasy"
+source = "wallhaven"
+q = "castle"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 10
+
+[[query]]
+genre = "fantasy"
+source = "wallhaven"
+q = "dragon"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 5
+
+
+# ---- anime-scenery
+[[query]]
+genre = "anime-scenery"
+source = "wallhaven"
+q = "sky"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 25
+anime = true
+general = false
+
+[[query]]
+genre = "anime-scenery"
+source = "wallhaven"
+q = "city"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 15
+anime = true
+general = false
+
+[[query]]
+genre = "anime-scenery"
+source = "wallhaven"
+q = "landscape"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 15
+anime = true
+general = false
+
+[[query]]
+genre = "anime-scenery"
+source = "wallhaven"
+q = "scenery"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 5
+anime = true
+general = false
+
+
+# ---- anime-characters
+[[query]]
+genre = "anime-characters"
+source = "wallhaven"
+q = "anime girl"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 30
+anime = true
+general = false
+
+[[query]]
+genre = "anime-characters"
+source = "wallhaven"
+q = "anime"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 20
+anime = true
+general = false
+
+
+# ---- lofi
+[[query]]
+genre = "lofi"
+source = "wallhaven"
+q = "night"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 15
+anime = true
+general = false
+
+[[query]]
+genre = "lofi"
+source = "wallhaven"
+q = "rain"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 10
+anime = true
+general = false
+
+[[query]]
+genre = "lofi"
+source = "wallhaven"
+q = "window"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 5
+anime = true
+general = false
+
+[[query]]
+genre = "lofi"
+source = "wallhaven"
+q = "lofi"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 10
+
+[[query]]
+genre = "lofi"
+source = "wallhaven"
+q = "cozy"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 10
+anime = true
+general = false
+
+
+# ---- digital-painting
+[[query]]
+genre = "digital-painting"
+source = "wallhaven"
+q = "digital painting"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 20
+
+[[query]]
+genre = "digital-painting"
+source = "wallhaven"
+q = "digital art"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 30
+
+
+# ---- minimal
+[[query]]
+genre = "minimal"
+source = "wallhaven"
+q = "minimalism"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 20
+
+[[query]]
+genre = "minimal"
+source = "wallhaven"
+q = "minimal"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 10
+
+[[query]]
+genre = "minimal"
+source = "wallhaven"
+q = "simple background"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 20
+
+
+# ---- abstract
+[[query]]
+genre = "abstract"
+source = "wallhaven"
+q = "abstract"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 30
+
+[[query]]
+genre = "abstract"
+source = "wallhaven"
+q = "gradient"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 10
+
+[[query]]
+genre = "abstract"
+source = "wallhaven"
+q = "colorful"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 15
+
+
+# ---- geometric-3d
+[[query]]
+genre = "geometric-3d"
+source = "wallhaven"
+q = "3d"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 20
+
+[[query]]
+genre = "geometric-3d"
+source = "wallhaven"
+q = "render"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 20
+
+[[query]]
+genre = "geometric-3d"
+source = "wallhaven"
+q = "low poly"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 10
+
+[[query]]
+genre = "geometric-3d"
+source = "wallhaven"
+q = "geometric"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 5
+
+
+# ---- architecture
+[[query]]
+genre = "architecture"
+source = "wallhaven"
+q = "architecture"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 25
+
+[[query]]
+genre = "architecture"
+source = "wallhaven"
+q = "building"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 15
+
+[[query]]
+genre = "architecture"
+source = "wallhaven"
+q = "interior"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 10
+
+
+# ---- macro
+[[query]]
+genre = "macro"
+source = "wallhaven"
+q = "flowers"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 20
+
+[[query]]
+genre = "macro"
+source = "wallhaven"
+q = "leaves"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 20
+
+[[query]]
+genre = "macro"
+source = "wallhaven"
+q = "macro"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 5
+
+[[query]]
+genre = "macro"
+source = "wallhaven"
+q = "water drops"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 5
+
+
+# ---- ocean
+[[query]]
+genre = "ocean"
+source = "wallhaven"
+q = "ocean"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 25
+
+[[query]]
+genre = "ocean"
+source = "wallhaven"
+q = "sea"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 20
+
+[[query]]
+genre = "ocean"
+source = "wallhaven"
+q = "waves"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 10
+
+[[query]]
+genre = "ocean"
+source = "wallhaven"
+q = "underwater"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 5
+
+
+# ---- rain-fog
+[[query]]
+genre = "rain-fog"
+source = "wallhaven"
+q = "fog"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 15
+
+[[query]]
+genre = "rain-fog"
+source = "wallhaven"
+q = "mist"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 12
+
+[[query]]
+genre = "rain-fog"
+source = "wallhaven"
+q = "rain"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 10
+
+[[query]]
+genre = "rain-fog"
+source = "wallhaven"
+q = "storm"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 10
+
+
+# ---- autumn
+[[query]]
+genre = "autumn"
+source = "wallhaven"
+q = "autumn"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 25
+
+[[query]]
+genre = "autumn"
+source = "wallhaven"
+q = "fall"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 15
+
+[[query]]
+genre = "autumn"
+source = "wallhaven"
+q = "foliage"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 10
+
+
+# ---- winter
+[[query]]
+genre = "winter"
+source = "wallhaven"
+q = "winter"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 19
+
+[[query]]
+genre = "winter"
+source = "wallhaven"
+q = "snow"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 30
+
+[[query]]
+genre = "winter"
+source = "wallhaven"
+q = "ice"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 10
+
+
+# ---- sunset-sky
+[[query]]
+genre = "sunset-sky"
+source = "wallhaven"
+q = "sunset"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 25
+
+[[query]]
+genre = "sunset-sky"
+source = "wallhaven"
+q = "sky"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 15
+
+[[query]]
+genre = "sunset-sky"
+source = "wallhaven"
+q = "clouds"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 15
+
+[[query]]
+genre = "sunset-sky"
+source = "wallhaven"
+q = "sunrise"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 10
+
+
+# ---- dark-moody
+[[query]]
+genre = "dark-moody"
+source = "wallhaven"
+q = "dark"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 25
+
+[[query]]
+genre = "dark-moody"
+source = "wallhaven"
+q = "moody"
+atleast = "3840x2160"
+sorting = "relevance"
+limit = 10
+
+[[query]]
+genre = "dark-moody"
+source = "wallhaven"
+q = "night"
+atleast = "3840x2160"
+sorting = "toplist"
+limit = 20
+
+# ---- Pexels (landscape orientation, large)
+
+[[query]]
+genre = "landscape"
+source = "pexels"
+q = "mountain landscape"
+limit = 20
+
+[[query]]
+genre = "ocean"
+source = "pexels"
+q = "ocean waves"
+limit = 15
+
+[[query]]
+genre = "dark-moody"
+source = "pexels"
+q = "dark moody"
+limit = 15
+
+[[query]]
+genre = "minimal"
+source = "pexels"
+q = "minimal"
+limit = 15
+
+[[query]]
+genre = "autumn"
+source = "pexels"
+q = "autumn forest"
+limit = 10
+
+# ---- zastavok.net 4K categories (checked to exist 2026-12)
+
+[[crawl]]
+genre = "landscape"
+url = "https://zastavok.net/priroda/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "landscape"
+url = "https://zastavok.net/leto/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "landscape"
+url = "https://zastavok.net/vesna/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "architecture"
+url = "https://zastavok.net/arhitektura/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "architecture"
+url = "https://zastavok.net/interery/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "abstract"
+url = "https://zastavok.net/abstraktnye/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "abstract"
+url = "https://zastavok.net/textures/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "abstract"
+url = "https://zastavok.net/creative-wallpaper/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "minimal"
+url = "https://zastavok.net/minimalizm/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "winter"
+url = "https://zastavok.net/zima/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "autumn"
+url = "https://zastavok.net/osen/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "macro"
+url = "https://zastavok.net/macro/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "macro"
+url = "https://zastavok.net/flowers/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "space"
+url = "https://zastavok.net/cosmos/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "fantasy"
+url = "https://zastavok.net/fantasy/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "anime-scenery"
+url = "https://zastavok.net/anime/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "digital-painting"
+url = "https://zastavok.net/graphics/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "digital-painting"
+url = "https://zastavok.net/risovannye-oboi/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "geometric-3d"
+url = "https://zastavok.net/material-design/3840x2160/"
+atleast = "3840x2160"
+limit = 15
+
+[[crawl]]
+genre = "night-city"
+url = "https://zastavok.net/strany/3840x2160/"
+atleast = "3840x2160"
+limit = 15

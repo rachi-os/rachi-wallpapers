@@ -1,0 +1,15 @@
+# Network politeness for `wall`. Every request to a host waits at least its interval (seconds),
+# plus or minus `jitter`. `wall --slow` doubles every interval. The longest matching host name wins.
+[throttle]
+default = 2.0
+jitter = 0.2
+max_downloads = 200
+
+[throttle.hosts]
+"wallhaven.cc" = 1.5      # the API allows 45 requests a minute
+"w.wallhaven.cc" = 1.0    # images
+"api.pexels.com" = 1.0
+"images.pexels.com" = 1.0
+"zastavok.net" = 3.0
+"pinterest.com" = 3.0
+"i.pinimg.com" = 3.0

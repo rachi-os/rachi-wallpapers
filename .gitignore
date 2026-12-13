@@ -1,3 +1,5 @@
-/staging/
+/local/
 /out/
+/staging/
 *.part
+__pycache__/

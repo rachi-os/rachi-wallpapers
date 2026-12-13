@@ -36,6 +36,11 @@ posted again. `./wall add <link>` goes to the author first.
 4. Without a licence or a permission the image does not join a set. An author who takes the permission
    back gets the image withdrawn.
 
+`./wall fetch`, `search`, `pull` and `crawl` download candidates into the git-ignored `local/` folder for
+review only (`./wall review`). Fetching an image gives no right to use it: `./wall add` refuses an image whose
+licence is unknown unless you pass the author's licence (`--licence`) or the date of their permission
+(`--permission-date`).
+
 ## Genres
 
 `minimal`, `abstract`, `gradient`, `landscape`, `night`, `space`, `synthwave`, `scifi`, `atmosphere`. A new

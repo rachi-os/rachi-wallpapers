@@ -1,0 +1,3 @@
+{"data": {"id": "abc123", "url": "https://wallhaven.cc/w/abc123", "path": "https://w.wallhaven.cc/full/ab/wallhaven-abc123.jpg",
+  "source": "https://artist.example/work/1", "category": "general", "purity": "sfw", "dimension_x": 3840, "dimension_y": 2160,
+  "uploader": {"username": "someone"}, "tags": [{"name": "mountains"}, {"name": "fog"}]}}

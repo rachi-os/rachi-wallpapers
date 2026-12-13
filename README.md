@@ -95,6 +95,67 @@ Sets are kept forever. Objects are only added; one is deleted only when its imag
 possible only for an object that no set of the last two years uses, whose id has a newer version and
 whose scene still renders, and only when the maintainer runs it.
 
+## Tooling
+
+`./wall` is plain Python 3 (standard library only) plus ImageMagick (`magick`). Tests: `python3 -m unittest`.
+
+```sh
+./wall fetch <url>...                       # a direct image URL, a Wallhaven page or w/<id>, a Pexels photo page,
+                                            # a zastavok.net wallpaper page, a Pinterest pin page
+./wall search wallhaven <query> [--atleast 3840x2160] [--ratios 16x9,16x10,21x9] [--sorting toplist|relevance]
+                        [--limit N] [--anime] [--no-general]
+./wall search pexels <query> [--limit N]    # needs PEXELS_API_KEY
+./wall pull [--genre g] [--source s] [--dry-run]   # runs every search in queries.toml, resumable
+./wall crawl zastavok <category-url> [--limit N] [--atleast 3840x2160]
+./wall review                               # writes local/review.html
+./wall list                                 # the inbox entries
+./wall add <inbox-slug> --genre <g> (--licence <SPDX|Pexels-License> | --permission-date YYYY-MM-DD) [--author …] [--base]
+./wall set build <name>                     # local/sets/<name>.json: ids and sha256s from sources.toml, copies nothing
+./wall gc [--dry-run]                       # objects no inbox entry and no set refers to
+```
+
+Every command takes `--json`. Exit codes: 0 ok, 2 usage, 3 not found or unsupported, 4 network.
+
+### Local review
+
+`fetch`, `search`, `pull` and `crawl` are for looking at candidates on your own machine. They write only
+under `local/`, which git ignores; nothing downloaded is ever committed. A picture joins
+`sources.toml` only through `wall add`, once its licence or the author's permission is known.
+
+```
+local/objects/<aa>/<sha256>.<ext>          the original, kept once (aa = first two hex digits)
+local/objects/<aa>/<sha256>.thumb.webp     480 px
+local/objects/<aa>/<sha256>.screen.webp    1920 px
+local/objects/<aa>/<sha256>.json           size and average hash of the bytes
+local/inbox/<source>/<slug>/meta.json      one entry per source id: page, author, licence, sha256 … no image files
+local/index.json                           source id -> sha256; checked before any download
+local/sets/<name>.json                     sets by id and sha256
+local/state.json                           progress of `wall pull`
+local/review.html                          the review page
+```
+
+Nothing is downloaded twice. A source id (Wallhaven id, Pexels id, zastavok page URL, Pinterest pin id, image
+URL) found in the index costs no request for the image. The same bytes from another source reuse the object,
+and near-duplicates (8×8 average hash, Hamming distance ≤ 5) are skipped. A set is a list of hashes, so a
+later set that keeps an image points at the same object.
+
+The review flow: `./wall pull` (or `fetch`/`search`/`crawl`), open `local/review.html` in a browser, look at
+the previews, find the author's licence or ask for permission (CONTRIBUTING.md), then `./wall add`.
+`wall` does not compute colours; a separate RachiOS tool does.
+
+`queries.toml` lists the searches per genre. `pull --dry-run` shows what it would fetch. A Pexels query runs
+only when `PEXELS_API_KEY` is set. Pinterest is single-URL only, with no crawling, search or board pages:
+its terms forbid automated scraping, so `wall` fetches only the pins you pass to `fetch`.
+
+### Being polite to sources
+
+Every request goes through one throttle: at least 2 s between requests to a host (per-host values in
+`wall.toml`, for example 1.5 s for Wallhaven's API, 3 s for zastavok.net and Pinterest), with ±20 % jitter;
+`--slow` doubles them. On HTTP 429 or 503 `wall` honours `Retry-After`, otherwise backs off 10, 30 and 90 s,
+and then marks the item failed and moves on; three 429s in a row pause that host for 10 minutes. Rate-limit
+headers slow it down when few requests remain. A run downloads at most 200 images (`--max-downloads`). The
+User-Agent names the project and nothing personal is sent; zastavok.net's robots.txt is respected.
+
 ## Attribution and licences
 
 - **Images** made here are released under [CC0 1.0](LICENSE-CC0). A work by someone else, if one ever joins a
