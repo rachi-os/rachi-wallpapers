@@ -22,5 +22,6 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-rachi
       - name: Download and compare 5 random images
-        run: ./wall verify --sample 5
+        run: rachi wallpaper repo verify --clone . --sample 5
