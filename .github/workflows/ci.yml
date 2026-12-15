@@ -16,26 +16,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  tests:
-    name: unit tests
-    runs-on: ubuntu-latest
-    # The tests make images with ImageMagick 7 (`magick`); the Ubuntu image has version 6.
-    container: archlinux/archlinux:base-devel
-    steps:
-      - name: Toolchain
-        run: pacman -Syu --noconfirm --needed git python imagemagick
-      - uses: actions/checkout@v4
-      - name: Unit tests
-        run: python3 -m unittest
-
   sources:
     name: licences and releases
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-rachi
       - name: Licences
-        run: ./wall verify --licences
+        run: rachi wallpaper repo verify --clone . --licences
       - name: Release assets match sources.toml
         env:
           GH_TOKEN: ${{ github.token }}
-        run: ./wall verify --releases
+        run: rachi wallpaper repo verify --clone . --releases

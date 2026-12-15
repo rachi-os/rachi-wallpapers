@@ -1,0 +1,38 @@
+name: setup rachi
+description: >
+  Installs the `rachi` tool (package `rachi`, branch `development` of rachi-os/rachi) with `cargo install --locked`.
+  The installed binary is cached under a key that holds the commit of that branch, so a new commit rebuilds it
+  and a run on the same commit only restores it.
+runs:
+  using: composite
+  steps:
+    - name: Commit of rachi development
+      id: rachi
+      shell: bash
+      run: |
+        commit="$(git ls-remote https://github.com/rachi-os/rachi refs/heads/development | cut -f1)"
+        test -n "$commit"
+        echo "commit=$commit" >> "$GITHUB_OUTPUT"
+    - name: Cache rachi
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cargo/bin/rachi
+          ~/.cargo/registry
+          ~/.cargo/git
+        key: rachi-${{ runner.os }}-${{ steps.rachi.outputs.commit }}
+    - name: Install rachi
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        RACHI_COMMIT: ${{ steps.rachi.outputs.commit }}
+      run: |
+        rustup toolchain install stable --profile minimal
+        rustup default stable
+        cargo install --git https://github.com/rachi-os/rachi --rev "$RACHI_COMMIT" rachi --locked
+    - name: Show version
+      shell: bash
+      run: |
+        echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+        "$HOME/.cargo/bin/rachi" --version
